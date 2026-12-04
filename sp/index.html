@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FREQUENTE Spirits List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+     --card:var(--card); --line:rgba(201,164,92,.28);
+    --gold:#c9a45c; --gold2:#e6cf9c; --ink:#f4ece0; --mute:#b8a99a;
+    --red:#7a1f2c; --white:#d8c88f; --spark:#cfd6c4; --rose:#c98a8f; --orange:#d39a55; --sweet:#b98a3e; --fort:#8a5a3a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:radial-gradient(1200px 600px at 50% -200px,var(--bg2) 0%,var(--bg) 70%) fixed;
+  }
+  header{text-align:center;padding:36px 24px 6px}
+  .brand{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.42em;font-size:44px;color:var(--gold2);margin:0;padding-left:.42em}
+  .sub{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold);font-size:17px;margin-top:4px;padding-left:.3em}
+  .menus{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 20px}
+  .menus a,.menus span,.menus button{cursor:pointer;background:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute);text-decoration:none;font-family:"Noto Serif JP",serif;font-size:14px;line-height:1.3}
+  .menus button:hover{border-color:var(--gold);color:var(--ink)}
+  .menus small{font-family:"Cormorant Garamond",serif;letter-spacing:.16em;font-size:10px;opacity:.8}
+  .menus .on{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.14)}
+
+  .modes{display:flex;justify-content:center;gap:0;margin:22px auto 0;max-width:720px;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
+  .mode{flex:1;border:none;background:transparent;color:var(--gold2);font-family:"Noto Serif JP",serif;font-size:16px;padding:13px 10px;cursor:pointer}
+  .mode small{font-family:"Cormorant Garamond",serif;letter-spacing:.12em;margin-left:6px;opacity:.8}
+  .mode.on{background:var(--gold);color:#1a0f12}
+
+  nav{position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px}
+  .tabs{display:flex;justify-content:center;gap:8px;padding:12px 16px;max-width:900px;margin:0 auto}
+  .tab{flex:1;max-width:180px;border:1px solid var(--line);background:transparent;color:var(--mute);
+    font-family:"Noto Serif JP",serif;font-size:16px;padding:11px 8px;border-radius:999px;cursor:pointer}
+  .tab small{display:block;font-family:"Cormorant Garamond",serif;letter-spacing:.15em;font-size:12px;opacity:.8}
+  .tab.on{background:var(--gold);color:#1a0f12;border-color:var(--gold)}
+
+  /* bottle list filters */
+  .filters{max-width:1180px;margin:0 auto;padding:12px 20px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 320px;position:relative}
+  .search input{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:12px 40px 12px 18px;font-size:16px;font-family:inherit;outline:none}
+  .search input:focus{border-color:var(--gold)}
+  .search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--mute);font-size:20px;width:32px;height:32px;cursor:pointer;display:none}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:"Noto Serif JP",serif}
+  .chip.on{background:var(--gold);color:#1a0f12;border-color:var(--gold)}
+  select{background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 34px 10px 14px;font-size:14px;font-family:inherit;
+    -webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+  .count{max-width:1180px;margin:0 auto;padding:4px 24px 0;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .count b{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:18px}
+
+  main{max-width:1180px;margin:0 auto;padding:6px 24px 50px}
+  section{margin-top:30px}
+  h2{font-family:"Noto Serif JP",serif;font-weight:500;font-size:22px;color:var(--gold2);margin:0 0 4px;display:flex;align-items:baseline;gap:14px}
+  h2 em{font-family:"Cormorant Garamond",serif;font-style:normal;letter-spacing:.2em;color:var(--gold);font-size:16px}
+  .note{color:var(--mute);font-size:13px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+
+  .card{position:relative;background:linear-gradient(180deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 16px 22px;cursor:pointer;transition:transform .15s,border-color .15s;overflow:hidden;display:flex;flex-direction:column}
+  .card:active,.row:active{transform:scale(.985);border-color:var(--gold)}
+  .card::before,.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  [data-cat=red]{--c:var(--red)} [data-cat=white]{--c:var(--white)} [data-cat=spark]{--c:var(--spark)}
+  [data-cat=rose]{--c:var(--rose)} [data-cat=orange]{--c:var(--orange)} [data-cat=sweet]{--c:var(--sweet)} [data-cat=fort]{--c:var(--fort)}
+  .top{display:flex;gap:12px;align-items:flex-start}
+  .no{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);
+    font-family:"Cormorant Garamond",serif;font-size:17px;display:grid;place-items:center;margin-top:2px}
+  .name{font-family:"Noto Serif JP",serif;font-weight:600;font-size:17px;line-height:1.5}
+  .region{color:var(--gold);font-size:12.5px;margin-top:4px;line-height:1.5}
+  .desc{color:var(--ink);opacity:.86;font-size:14px;line-height:1.7;margin:12px 0 14px 42px;flex:1}
+  .tags{margin-left:42px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:11.5px;color:var(--mute);border:1px solid rgba(184,169,154,.35);border-radius:999px;padding:2px 9px}
+  .price{display:flex;gap:10px;margin-left:42px;border-top:1px dashed var(--line);padding-top:12px}
+  .p{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .p span{font-family:"Cormorant Garamond",serif;letter-spacing:.12em;color:var(--mute);font-size:14px}
+  .p b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;color:var(--gold2)}
+  .p.na b{color:var(--mute);font-size:13px;font-family:"Noto Sans JP";font-weight:400}
+
+  /* bottle rows */
+  .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:8px 14px;margin-top:10px}
+  .row{position:relative;display:flex;gap:14px;align-items:center;background:var(--row);border:1px solid rgba(201,164,92,.16);border-radius:10px;
+    padding:12px 16px 12px 18px;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+  .row .l{flex:1;min-width:0}
+  .row .pr{font-size:12px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .nm{font-family:"Noto Serif JP",serif;font-weight:600;font-size:15.5px;line-height:1.45;margin-top:1px}
+  .row .mt{font-size:12px;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .ip{font-size:12px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .ip b{font-weight:500;color:var(--ink);opacity:.85}
+  .row .r{text-align:right;flex:none}
+  .row .vt{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--ink);opacity:.9}
+  .row .bp{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;color:var(--gold2)}
+  .row .gp{font-family:"Cormorant Garamond",serif;font-size:14px;color:var(--mute);letter-spacing:.06em;white-space:nowrap}
+  .row .gp b{font-weight:600;font-size:16px;color:var(--gold2);letter-spacing:0}
+  .row .sz{font-size:11px;color:var(--mute)}
+  .more{display:block;margin:26px auto 0;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:12px 28px;font-size:15px;cursor:pointer}
+  .empty{text-align:center;color:var(--mute);padding:60px 0}
+
+  /* detail sheet */
+  .veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:10}
+  .veil.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;top:50%;width:min(640px,92vw);max-height:86vh;overflow:auto;transform:translate(-50%,-46%) scale(.97);
+    opacity:0;pointer-events:none;transition:.25s;z-index:11;background:linear-gradient(180deg,var(--sheet),var(--deep));
+    border:1px solid var(--gold);border-radius:18px;padding:34px 34px 28px}
+  .sheet.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .sheet .kind{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold);font-size:15px}
+  .sheet .prod{color:var(--gold2);font-size:15px;margin-top:10px}
+  .sheet h3{font-family:"Noto Serif JP",serif;font-weight:600;font-size:24px;line-height:1.5;margin:6px 0 6px}
+  .sheet .region{font-size:15px}
+  .sheet .desc{margin:20px 0;font-size:17px;line-height:1.9}
+  .sheet dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0;font-size:15px}
+  .sheet dt{color:var(--mute)} .sheet dd{margin:0}
+  .sheet .tags,.sheet .price{margin-left:0}
+  .sheet .p b{font-size:30px}
+  .sheet .p.na b{font-size:15px}
+  .close{position:absolute;right:14px;top:12px;width:44px;height:44px;border:none;background:transparent;color:var(--gold2);font-size:28px;cursor:pointer}
+  .ask{margin-top:22px;text-align:center;color:var(--mute);font-size:13px;line-height:1.8}
+  .nav2{display:flex;justify-content:space-between;margin-top:18px}
+  .nav2 button{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer}
+  .nav2 button:disabled{opacity:.25}
+
+  footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 24px 40px;line-height:1.9}
+  footer .brand2{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold)}
+  /* bottle photos */
+  .th{flex:none;width:76px;height:112px;background:#f6f2ea;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .th img,.cth img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .3s}
+  .th img[src],.cth img[src],.hero img[src]{opacity:1}
+  .top>div:nth-child(2){flex:1;min-width:0}
+  .cth{flex:none;width:84px;height:124px;background:#f6f2ea;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero{background:#f6f2ea;border-radius:14px;display:flex;align-items:center;justify-content:center;height:300px;margin:16px 0 6px;overflow:hidden}
+  .hero img{max-height:280px;max-width:100%;object-fit:contain;opacity:0;transition:opacity .3s}
+  @media (max-width:700px){.hero{height:240px}.hero img{max-height:224px}}
+  /* ratings & guest log */
+  .rt{display:inline-flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--gold2);margin-top:5px}
+  .rt small{color:var(--mute)}
+  .stars{color:var(--gold);letter-spacing:1px}
+  .stars .off{color:rgba(201,164,92,.25)}
+.stars .qf{background:linear-gradient(90deg,var(--gold) var(--p),rgba(201,164,92,.25) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars .sc{letter-spacing:0;margin-left:6px;font-weight:600;color:var(--gold);font-size:.92em;font-variant-numeric:tabular-nums}
+.stars .hf{background:linear-gradient(90deg,var(--gold) 50%,rgba(201,164,92,.25) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rv{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+  .rv h4{font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+  .rv h4 small{font-family:"Noto Sans JP";font-size:12px;color:var(--mute);font-weight:400}
+  .rvl{display:flex;flex-direction:column;gap:8px}
+  .rvi{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;font-size:14px}
+  .rvi .who{font-weight:500}
+  .rvi .dt{font-size:12px;color:var(--mute)}
+  .rvi .cm{grid-column:1/-1;color:var(--ink);opacity:.8;font-size:13px}
+  .rvi .del{border:none;background:transparent;color:var(--mute);font-size:16px;cursor:pointer;padding:0 4px}
+  .empty2{color:var(--mute);font-size:13px}
+  .rform{margin-top:16px;background:rgba(201,164,92,.07);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .rform .lbl{font-size:12px;color:var(--mute);letter-spacing:.05em}
+  .rform input{background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;width:100%}
+  .rform .line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .rform .line>*{flex:1 1 140px;min-width:0}
+  .sp{display:flex;gap:4px}
+  .sp button{border:none;background:transparent;font-size:30px;line-height:1;color:rgba(201,164,92,.3);cursor:pointer;padding:2px}
+  .sp button.on{color:var(--gold)}
+  .save{border:1px solid var(--gold);background:var(--gold);color:#1a0f12;border-radius:999px;padding:12px;font-size:15px;font-family:"Noto Serif JP",serif;cursor:pointer}
+  .save:disabled{opacity:.4}
+  .msg{font-size:13px;color:var(--gold2);min-height:1em}
+  .gwrap{max-width:900px;margin:0 auto;padding:16px 24px 50px}
+  .gsearch{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 18px;font-size:16px;font-family:inherit;margin:8px 0 16px}
+  .glist{display:flex;flex-direction:column;gap:8px}
+  .gcard{background:var(--row);border:1px solid rgba(201,164,92,.16);border-radius:12px}
+  .gcard summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+  .gcard summary::-webkit-details-marker{display:none}
+  .gname{font-family:"Noto Serif JP",serif;font-weight:600;font-size:17px}
+  .gmeta{font-size:12.5px;color:var(--mute);text-align:right}
+  .gbody{padding:0 18px 14px;display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line)}
+  .gent{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-top:10px;font-size:14px}
+  .gent .wn{font-family:"Noto Serif JP",serif}
+  .gent .dt{font-size:12px;color:var(--mute)}
+  .gent .cm{grid-column:1/-1;font-size:13px;opacity:.8}
+  .gchips{margin:6px 0 2px}
+  .pw{position:relative;display:flex;gap:14px;background:linear-gradient(180deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px 20px;cursor:pointer;overflow:hidden}
+  .pw::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .pw .pl{flex:1;min-width:0}
+  .pw .pr2{font-size:12px;color:var(--gold)}
+  .pw .pn{font-family:"Noto Serif JP",serif;font-weight:600;font-size:16px;line-height:1.45}
+  .pw .pm{font-size:12px;color:var(--mute);margin-top:3px}
+  .pw .drank{margin-top:10px;display:flex;flex-direction:column;gap:5px;border-top:1px dashed var(--line);padding-top:9px}
+  .pw .dk{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;font-size:13.5px}
+  .pw .dk .who{font-weight:500}
+  .pw .dk .dt{font-size:12px;color:var(--mute);text-align:right}
+  .pw .dk .cm{grid-column:1/-1;font-size:12.5px;opacity:.75;margin-top:-2px}
+  .pw .dk.hl .who{color:var(--gold2)}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#1a0f12;padding:10px 20px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.on{opacity:1}
+
+  /* ---------- 地図で探す ---------- */
+  .mapwrap{max-width:1280px;margin:0 auto;padding:16px 20px 40px}
+  .scopes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .mlay{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+  .mlay>*{min-width:0} .mt2>div{min-width:0} .mt2>.r{flex:none;min-width:auto} .mpanel{overflow-wrap:anywhere}
+  @media (max-width:900px){.mlay{grid-template-columns:1fr}}
+  .mapbox{position:relative;background:radial-gradient(800px 500px at 50% 40%,#1f2a33 0%,#141c23 100%);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .mapup{position:absolute;top:12px;left:12px;z-index:4;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:rgba(20,28,35,.9);color:var(--gold2);font-family:"Noto Serif JP",serif;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .mapup[hidden]{display:none}
+  .mapbox svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:manipulation}
+  .mapbox path{stroke:#3a4650;stroke-width:.8;vector-effect:non-scaling-stroke}
+  .mapbox path.o{fill:#1d262e}
+  .mapbox path.h{fill:#3a2f28}
+  .mapbox path.f{fill:#3d3128;stroke:#7d6a4a;stroke-width:1.2}
+  .mapbox path.p{fill:#25221d;stroke:#3a3a38;stroke-width:.6} .mapbox path.pa{fill:#4a3b2c;stroke:#c9a45c;stroke-width:1}
+  .mapbox path.m{fill:#3d3128;stroke:#5e4d3a;stroke-width:.6} .mapbox path.mt{fill:#8a6a3a;stroke:#e6cf9c;stroke-width:1.4}
+  .mapbox .city{pointer-events:none} .mapbox .city circle{fill:#cfc6b6;opacity:.75}
+  .mapbox .city text{font-family:"Noto Sans JP",sans-serif;font-size:17px;fill:#a79d8f;paint-order:stroke;stroke:#141c23;stroke-width:4px;stroke-linejoin:round}
+  .mcredit{font-size:11px;color:var(--mute);opacity:.7;margin:8px 4px 0;text-align:right}
+  .mpanel .mup{display:block;width:100%;margin:0 0 12px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;font-family:"Noto Serif JP",serif;font-size:15px;cursor:pointer}
+  .mapbox path.rv{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+  .mapbox path.rv.m{stroke:#5b93b8;stroke-width:2.2}
+  .mapbox path.rv.s{stroke:#4a7896;stroke-width:1.1;opacity:.8}
+  .mapbox text.rl{font-family:"Noto Serif JP",serif;font-size:18px;font-style:italic;fill:#8fbcd8;paint-order:stroke;stroke:#141c23;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+  .pin{cursor:pointer}
+  .pin circle.b{fill:rgba(201,164,92,.28);stroke:var(--gold);stroke-width:2}
+  .pin circle.d{fill:var(--gold2)}
+  .pin.on circle.b{fill:rgba(230,207,156,.55);stroke:#fff3d6;stroke-width:3}
+  .pin text{font-family:"Noto Serif JP",serif;fill:var(--ink);paint-order:stroke;stroke:#10161b;stroke-width:5px;stroke-linejoin:round}
+  .pin text .n{fill:var(--gold2);font-family:"Cormorant Garamond",serif;font-weight:600}
+  .pin .tn{fill:#1a0f12;stroke:none;font-size:15px;font-weight:700;font-family:"Noto Serif JP",serif}
+  .pin rect.tb{fill:var(--gold)}
+  .pin.go text .n::after{content:" ›"}
+  .mhint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mute);background:rgba(16,22,27,.75);padding:5px 10px;border-radius:999px;pointer-events:none}
+  .mpanel{background:linear-gradient(180deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;min-height:200px}
+  .mpanel h3{font-family:"Noto Serif JP",serif;font-weight:600;color:var(--gold2);font-size:22px;margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .mpanel h3 small{font-size:13px;color:var(--mute);font-weight:400}
+  .mpanel .lead{color:var(--mute);font-size:13.5px;margin:6px 0 12px;line-height:1.7}
+  .rlist{display:flex;flex-wrap:wrap;gap:8px}
+  .rlist button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:"Noto Serif JP",serif}
+  .rlist button b{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:16px;margin-left:6px}
+  .rlist button .tt{display:inline-block;background:var(--gold);color:#1a0f12;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .msub{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold);font-size:14px;margin:18px 0 8px}
+  .mrows{display:flex;flex-direction:column;gap:8px}
+  .mt2{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--gold);border-radius:10px;padding:10px 12px 10px 16px;cursor:pointer;position:relative;overflow:hidden}
+  .mt2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .mt2 .nm{font-family:"Noto Serif JP",serif;font-weight:600;font-size:15px;line-height:1.45}
+  .mt2 .mt{font-size:12px;color:var(--mute);margin-top:2px}
+  .mt2 .r{margin-left:auto;text-align:right;white-space:nowrap;font-family:"Cormorant Garamond",serif;color:var(--gold2);font-size:17px}
+  .mt2 .th{flex:0 0 auto}
+  .mmore{display:block;width:100%;margin-top:12px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:12px;font-size:15px;cursor:pointer;font-family:"Noto Serif JP",serif}
+  .mkchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .mkchips .chip{padding:7px 12px;font-size:13px}
+  @media (max-width:700px){.mode{font-size:13px;padding:10px 4px;line-height:1.35}.mode small{display:block;margin:2px 0 0}}
+  .tfilters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 12px;max-width:900px;margin:0 auto}
+  .tfilters select{font-size:13px;padding:8px 30px 8px 12px}
+  .gsel{margin:-6px 0 16px;width:100%}
+  .hidden{display:none!important}
+  @media (max-width:700px){.brand{font-size:32px}.grid,.rows{grid-template-columns:1fr}.tab{font-size:15px;padding:11px 4px}}
+
+  .vg{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);white-space:nowrap}
+  .vg.g5{background:var(--gold);color:#1a0f12;font-weight:500}
+  .card .vg{margin-left:0}
+  .vbox{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(201,164,92,.06)}
+  .vbox.g5{border-color:var(--gold);background:rgba(201,164,92,.14)}
+  .vbox .vh{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold);font-size:14px}
+  .vbox .vs{color:var(--gold2);font-size:18px;letter-spacing:.12em;margin:2px 0}
+  .vbox .vl{font-size:14px;color:var(--ink)}
+  .vbox .vl b{color:var(--gold2);font-weight:500}
+  #vchart .vwrap{max-width:1180px;margin:18px auto 40px;padding:0 14px}
+  #vchart .vintro{text-align:center;color:var(--mute);font-size:13.5px;line-height:1.8;margin:6px 0 14px}
+  #vchart .vtabs{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+  .vscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+  table.vt{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+  table.vt th,table.vt td{padding:0;text-align:center;border-bottom:1px solid rgba(201,164,92,.12)}
+  table.vt thead th{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:15px;padding:8px 2px;position:sticky;top:0;background:var(--deep)}
+  table.vt th.rg{text-align:left;padding:8px 10px;color:var(--ink);font-family:"Noto Serif JP",serif;font-weight:500;font-size:13px;white-space:nowrap;position:sticky;left:0;background:var(--deep);z-index:1}
+  table.vt td span{display:block;margin:3px 2px;border-radius:6px;height:30px;line-height:30px;font-family:"Cormorant Garamond",serif;font-size:16px}
+  .s5{background:#c9a45c;color:#1a0f12;font-weight:600}
+  .s4{background:rgba(201,164,92,.55);color:#1a0f12}
+  .s3{background:rgba(201,164,92,.22);color:var(--ink)}
+  .s2{background:rgba(255,255,255,.06);color:var(--mute)}
+  .s1{background:rgba(255,255,255,.03);color:rgba(184,169,154,.6)}
+  .vlegend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 6px;font-size:12.5px;color:var(--mute)}
+  .vlegend i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+  .vnote{text-align:center;color:var(--mute);font-size:12px;line-height:1.8;margin-top:10px}
+
+  #vTable{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  @media (max-width:600px){ #vTable{grid-template-columns:1fr} }
+  .vcard{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;background:var(--card)}
+  .vname{font-family:"Noto Serif JP",serif;color:var(--gold2);font-size:15px;margin:0 0 8px 2px}
+  .vgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+  .vc u{text-decoration:none}
+  .vc i{font-size:10px!important;letter-spacing:0}
+  .vc{border-radius:6px;text-align:center;padding:5px 0 4px;line-height:1.1}
+  .vc b{display:block;font-family:"Cormorant Garamond",serif;font-size:15px;font-weight:600}
+  .vc i{display:block;font-style:normal;font-size:8px;letter-spacing:-.5px;margin-top:2px;white-space:nowrap;overflow:hidden}
+  @media (max-width:600px){ .vgrid{gap:3px} .vc{padding:7px 0 6px} .vc b{font-size:16px} .vc u{display:none} .vc i{display:none} .vcard{padding:10px 8px 8px} #vchart .vwrap{padding:0 8px} }
+  .vc.s5{background:#e2bd6b;color:#1a0f12}
+  .vc.s4{background:#8f7240;color:#fff4dc}
+  .vc.s3{background:#4a3a2a;color:#e8dcc8}
+  .vc.s2{background:var(--s2);color:#a8998c}
+  .vc.s1{background:var(--s1);color:#86786e}
+  .vc.s0{background:transparent;border:1px dashed rgba(201,164,92,.15);color:rgba(184,169,154,.35)}
+  .vlegend i.s5{background:#e2bd6b}.vlegend i.s4{background:#8f7240}.vlegend i.s3{background:#4a3a2a}.vlegend i.s2{background:var(--s2)}.vlegend i.s1{background:var(--s1)}
+
+  .ktabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 18px}
+  .kh{font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);text-align:center;font-size:20px;margin:0 0 10px}
+  .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px}
+  .kcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+  .kcard h4{margin:0 0 8px;font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);font-size:16px}
+  .kcard p{margin:6px 0 0;font-size:14px;line-height:1.85;color:var(--ink)}
+  .kcard b{color:var(--gold2);font-weight:500}
+  .kdl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:4px 0 0;font-size:14px;line-height:1.7}
+  .kdl dt{color:var(--gold);white-space:nowrap;font-family:"Noto Serif JP",serif}
+  .kdl dd{margin:0;color:var(--ink)}
+  @media (max-width:600px){ .kdl{grid-template-columns:1fr;gap:2px} .kdl dd{margin-bottom:8px} }
+  #vchart .vlegend{margin:0 0 6px} #vchart .vnote{margin:0 0 14px}
+.pf{display:inline-block;margin-top:4px;font-size:11px;color:#b5476b;border:1px solid #e6b3c4;border-radius:999px;padding:1px 8px;}
+.card .pfn{margin-left:42px}
+.pfn{margin:0 0 12px;padding:8px 12px;border-left:2px solid #d98aa5;background:rgba(217,138,165,.08);border-radius:4px;font-size:13px;line-height:1.6;color:#ead7de}.pfn b{display:block;font-size:11px;letter-spacing:.05em;color:#e39bb4;font-weight:600}
+#staffPill{display:none;position:fixed;left:12px;bottom:12px;z-index:9999;background:#7a2b3f;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.4)}#staffPill.on{display:block}
+h1.brand{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* ---------- 3問で探す（早見表） ---------- */
+.modes{max-width:900px}
+@media (max-width:1000px){.mode{font-size:14px;padding:11px 6px;line-height:1.35}.mode small{display:block;margin:2px 0 0}}
+#finder .fwrap{max-width:1180px;margin:0 auto;padding:18px 24px 0}
+#finder .fintro{color:var(--mute);font-size:14px;margin:0 0 6px;text-align:center}
+#finder .fq{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--fq)}
+#finder .fq h3{font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);font-size:17px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+#finder .fq h3 .qn{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:20px;letter-spacing:.08em}
+#finder .fopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#finder .fopt{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px 10px;font-family:"Noto Serif JP",serif;font-size:15px;cursor:pointer;text-align:center;line-height:1.4}
+#finder .fopt small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px}
+#finder .fopt.on{background:var(--gold);border-color:var(--gold);color:#1a0f12}
+#finder .fopt.on small{color:#3a2a20}
+#finder .fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 0;color:var(--mute);font-size:14px}
+#finder .fbar b{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:22px}
+#finder .freset{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;cursor:pointer}
+#finder .fwait{text-align:center;color:var(--mute);padding:36px 0 10px;font-size:14px}
+#finder .fnote{color:var(--mute);font-size:13px;margin:0 0 14px}
+  [data-cat=jp]{--c:#c98a8f} [data-cat=sc]{--c:#7f9cc0} [data-cat=us]{--c:#b5793f} [data-cat=br]{--c:#c9a45c} [data-cat=lq]{--c:#8a3a48}
+  .tabs{flex-wrap:wrap}
+  .best{margin:0 0 12px 42px;font-size:13px;color:var(--gold2)}
+  .sheet .best{margin-left:0}
+  .empty{line-height:1.9}
+  .tomap{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 16px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:12px;font-size:15px;font-family:"Noto Serif JP",serif;cursor:pointer}
+  .tomap:active{background:var(--gold);color:#1a0f12}
+
+  /* ===== 見やすいレイアウト（ワイン・ジン・ウイスキー・ブランデー・リキュール共通） ===== */
+  header{padding:22px 0 0}
+  .brand{font-size:30px;letter-spacing:.38em;padding-left:.38em}
+  .sub{display:none}
+  .menus{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;max-width:820px;margin:14px auto 0;padding:0 8px;border-bottom:1px solid var(--line)}
+  .menus a,.menus span,.menus button{border:0;border-radius:0;background:none;min-height:48px;padding:10px 2px 12px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .menus button:hover{border-color:transparent;color:var(--ink)}
+  .menus small{display:none}
+  .menus .on{background:none;color:var(--gold2);border-bottom-color:var(--gold);font-weight:600}
+  .modes{display:flex;gap:8px;justify-content:flex-start;max-width:none;margin:14px 0 0;padding:0 16px 2px;border:0;border-radius:0;overflow-x:auto;scrollbar-width:none}
+  .modes::-webkit-scrollbar,.tabs::-webkit-scrollbar,.tfilters::-webkit-scrollbar{display:none}
+  .mode{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink);white-space:nowrap;background:transparent;min-height:40px}
+  .mode small{font-size:12px;margin-left:4px;letter-spacing:.04em}
+  .mode[data-m="finder"] small,.mode[data-m="map"] small,.mode[data-m="vchart"] small{display:none}
+  .mode.on{background:var(--gold);border-color:var(--gold);color:#1a0f12}
+  nav{margin-top:14px}
+  .tabs{justify-content:flex-start;gap:6px;padding:10px 16px 8px;overflow-x:auto;scrollbar-width:none;max-width:none}
+  .tab{flex:none;max-width:none;min-width:64px;padding:7px 16px;font-size:14px}
+  .tab small{display:none}
+  .tfilters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;max-width:none}
+  .tfilters select{flex:none}
+  .price span{white-space:nowrap}
+  header{display:flex;flex-direction:column;align-items:stretch}
+  header .brand{order:1} header .menus{order:2} header .modes{order:3}
+  .menus{width:100%}
+  .tabs{flex-wrap:nowrap}
+  .mode small{display:inline}
+  @media(max-width:640px){ .menus{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media(max-width:480px){ .menus a,.menus span,.menus button{font-size:13px;letter-spacing:0} .brand{font-size:26px} }
+  @media(min-width:720px){
+    .brand{font-size:34px}
+    .modes,.tabs{justify-content:center}
+    .tfilters{justify-content:center;flex-wrap:wrap}
+  }
+
+  /* ===== 画面幅に収める（横スクロールなし） ===== */
+  .modes{flex-wrap:wrap;justify-content:center;overflow:visible;padding:0 12px}
+  .tabs{flex-wrap:wrap;justify-content:center;overflow:visible}
+  .tfilters{flex-wrap:wrap;justify-content:center;overflow:visible}
+  @media(max-width:719px){
+    .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .mode{padding:8px 4px;font-size:13px;white-space:normal;line-height:1.3;min-height:44px}
+    .mode small{display:block;margin:1px 0 0;font-size:11px}
+    .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:10px 12px 8px}
+    .tab{min-width:0;padding:7px 2px;font-size:13px;white-space:nowrap}
+    .tfilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 12px 10px}
+    .tfilters select{width:100%;min-width:0;font-size:12.5px;padding:8px 24px 8px 10px;text-overflow:ellipsis}
+    .tfilters select:last-child:nth-child(odd){grid-column:1 / -1}
+    #main section > h2 em{display:none}
+  }
+
+  /* 在庫リストなどのボタンの下に区切り線 */
+  header .modes{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:0}
+  @media(min-width:720px){ header .modes{max-width:none;padding-left:16px;padding-right:16px} }
+  nav{margin-top:0}
+
+  /* ページごとの背景色 */
+  :root{--bg:#2a1a06;--bg2:#5c3a0a;--card:#3a250c;--card2:#422b10;--deep:#2e1d08;--row:#33200a;--field:#301e09;--sheet:#4a2f0e;--s1:#3a2812;--s2:#463218;--navbg:rgba(42,26,6,.95);--fq:rgba(58,37,12,.6)}
+  :root[data-drink="wh"]{--bg:#2a1a06;--bg2:#5c3a0a;--card:#3a250c;--card2:#422b10;--deep:#2e1d08;--row:#33200a;--field:#301e09;--sheet:#4a2f0e;--s1:#3a2812;--s2:#463218;--navbg:rgba(42,26,6,.95);--fq:rgba(58,37,12,.6)}
+  :root[data-drink="br"]{--bg:#2a0f06;--bg2:#5e2108;--card:#3c170b;--card2:#451b0e;--deep:#2f1108;--row:#34140a;--field:#311209;--sheet:#4d1e0e;--s1:#3c1a10;--s2:#482216;--navbg:rgba(42,15,6,.95);--fq:rgba(60,23,11,.6)}
+  :root[data-drink="lq"]{--bg:#200b2a;--bg2:#46175a;--card:#2f1240;--card2:#361648;--deep:#250d31;--row:#290f36;--field:#270e33;--sheet:#3d1852;--s1:#321a40;--s2:#3d214c;--navbg:rgba(32,11,42,.95);--fq:rgba(47,18,64,.6)}
+</style>
+<script>document.documentElement.dataset.drink = (p=>["wh","br","lq"].includes(p)?p:"wh")(new URLSearchParams(location.search).get("p"));</script>
+</head>
+<body>
+<button id="staffPill" type="button">スタッフモード中　✕ 終了</button>
+<header>
+  <div class="menus" role="group" aria-label="メニューの切り替え"><button type="button" data-menu="wine">ワイン<small>WINE</small></button><button type="button" data-menu="gin">ジン<small>GIN</small></button><button type="button" data-menu="wh">ウイスキー<small>WHISKY</small></button><button type="button" data-menu="br">ブランデー<small>BRANDY · GRAPPA</small></button><button type="button" data-menu="lq">リキュール<small>LIQUEUR</small></button><button type="button" data-menu="sk">日本酒<small>SAKE</small></button><button type="button" data-menu="sh">焼酎<small>SHOCHU</small></button></div>
+  <h1 class="brand">FREQUENTE</h1>
+  <div class="sub">WHISKY · BRANDY · LIQUEUR</div>
+  <div class="modes" id="modes">
+    <button class="mode on" data-m="today">在庫リスト<small id="stockN"></small></button>
+    <button class="mode" data-m="finder">3問で探す<small>QUICK</small></button>
+    <button class="mode" data-m="map">地図で探す<small>MAP</small></button>
+    <button class="mode" data-m="guests">過去のお酒<small id="logN"></small></button>
+    <button class="mode" data-m="vchart">予備知識<small>BASICS</small></button>
+  </div>
+</header>
+
+<!-- TODAY -->
+<div id="today">
+  <nav>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-f="all">すべて<small>ALL</small></button>
+      <button class="tab" data-f="jp">ジャパニーズ<small>JAPANESE</small></button>
+      <button class="tab" data-f="sc">スコッチ<small>SCOTCH</small></button>
+      <button class="tab" data-f="us">バーボン<small>BOURBON</small></button>
+      <button class="tab" data-f="br">ブランデー<small>BRANDY</small></button>
+      <button class="tab" data-f="lq">リキュール<small>LIQUEUR</small></button>
+    </div>
+    <div class="tfilters">
+      <select id="tAroma" aria-label="味わいで絞り込み">
+        <option value="">味わい：すべて</option>
+        <option value="fruity">果実・フルーティー</option>
+        <option value="sherry">シェリー樽・濃厚</option>
+        <option value="sweet">甘やか・まろやか</option>
+        <option value="spicy">スパイス・樽・スモーク</option>
+        <option value="light">軽やか・爽やか</option>
+      </select>
+      <select id="tServe" aria-label="飲み方で絞り込み">
+        <option value="">飲み方：すべて</option>
+        <option value="neat">ストレート・ロック向き</option>
+        <option value="mix">ハイボール・ソーダ割り向き</option>
+      </select>
+      <select id="tPrice" aria-label="価格で絞り込み" hidden style="display:none">
+        <option value="">価格：すべて</option>
+        <option value="1000">〜¥1,000</option>
+        <option value="1500">〜¥1,500</option>
+        <option value="9999">¥1,600〜</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main"></main>
+  <p class="empty hidden" id="tEmpty">該当するお酒がありません</p>
+</div>
+
+<!-- 3問で探す -->
+<div id="finder" class="hidden">
+  <div class="fwrap">
+    <p class="fintro">3つの質問に答えるだけで、お好みに合う一杯をご案内します。</p>
+    <div class="fq" data-q="serve"><h3><span class="qn">Q1</span>どうやって飲みたい？</h3><div class="fopts">
+      <button class="fopt" data-v="neat">ストレート・ロック<small>じっくり香りを</small></button>
+      <button class="fopt" data-v="mix">ハイボール・ソーダ割り<small>爽やかに、すっきり</small></button>
+      <button class="fopt" data-v="any">おまかせ<small>飲み方は問わない</small></button>
+    </div></div>
+    <div class="fq" data-q="aroma"><h3><span class="qn">Q2</span>どんな味わいが好き？</h3><div class="fopts">
+      <button class="fopt" data-v="fruity">フルーティー<small>りんご、ぶどう、ベリー</small></button>
+      <button class="fopt" data-v="sherry">濃厚・コク<small>シェリー樽、ドライフルーツ</small></button>
+      <button class="fopt" data-v="sweet">甘やか・まろやか<small>蜂蜜、バニラ、キャラメル</small></button>
+      <button class="fopt" data-v="spicy">スパイス・樽・スモーク<small>オーク、胡椒、ピート</small></button>
+      <button class="fopt" data-v="light">軽やか・爽やか<small>若葉、ハーブ</small></button>
+    </div></div>
+    <div class="fq" data-q="area"><h3><span class="qn">Q3</span>お酒の種類は？</h3><div class="fopts">
+      <button class="fopt" data-v="whisky">ウイスキー<small>日本・スコットランド・アメリカ</small></button>
+      <button class="fopt" data-v="brandy">ブランデー・グラッパ<small>食後にゆっくり</small></button>
+      <button class="fopt" data-v="liqueur">リキュール<small>甘く、軽く</small></button>
+      <button class="fopt" data-v="any">おまかせ<small>種類は問わない</small></button>
+    </div></div>
+    <div class="fbar"><span id="fSum">3つの質問を選んでください</span><button class="freset" id="fReset" type="button">はじめから</button></div>
+  </div>
+  <main id="fOut"><p class="fwait">質問を選ぶと、ここにおすすめが表示されます。</p></main>
+</div>
+
+<!-- MAP -->
+<div id="map" class="hidden">
+  <div class="mapwrap">
+    <div class="scopes" id="scopes">
+      <button class="chip on" data-v="world">世界</button>
+      <button class="chip" data-v="eu">ヨーロッパ</button>
+      <button class="chip" data-v="uk">スコットランド</button>
+      <button class="chip" data-v="jp">日本</button>
+    </div>
+    <div class="mlay">
+      <div class="mapbox" id="mapbox"><div class="mhint">ピンをタップ</div></div>
+      <div class="mpanel" id="mpanel"></div>
+    </div>
+    <p class="mcredit">地図：Natural Earth、米国国勢調査局、IGN（Admin Express）、ISTAT、国土交通省「国土数値情報（行政区域データ）」を加工して作成</p>
+  </div>
+</div>
+
+<!-- 過去のお酒 -->
+<div id="guests" class="hidden">
+  <div class="gwrap">
+    <div class="chips gchips" id="gchips" role="group" aria-label="お客さまで絞り込み"></div>
+    <input class="gsearch" id="gq" type="search" placeholder="お酒の名前・お客さまで探す" autocomplete="off" aria-label="お酒の名前・お客さまで探す">
+    <div class="glist" id="glist"></div>
+  </div>
+</div>
+
+<!-- 予備知識 -->
+<div id="vchart" class="hidden">
+  <div class="vwrap">
+    <div class="chips ktabs" id="kTabs"><button class="chip on" data-p="what">ウイスキーとは</button><button class="chip" data-p="style">産地の違い</button><button class="chip" data-p="bot">樽の話</button><button class="chip" data-p="br">ブランデー・グラッパ</button><button class="chip" data-p="enjoy">楽しみ方</button><button class="chip" data-p="trivia">豆知識</button></div>
+
+    <section class="kpanel" data-p="what"><h2 class="kh">ウイスキーとは</h2><div class="kgrid">
+      <div class="kcard"><h4>穀物の蒸留酒を、樽で眠らせたお酒</h4><p>大麦やトウモロコシなどの穀物を発酵させ、蒸留したお酒を木の樽で熟成させたもの。透明だった原酒は、樽の中で何年も過ごすうちに琥珀色になり、香りと甘みをまといます。</p></div>
+      <div class="kcard"><h4>シングルモルトとブレンデッド</h4><dl class="kdl"><dt>シングルモルト</dt><dd>ひとつの蒸溜所の、大麦麦芽だけで造ったウイスキー。蒸溜所の個性がそのまま出る</dd><dt>ブレンデッド</dt><dd>複数のモルト原酒と、穀物から造るグレーン原酒を合わせたもの。バランスとなめらかさが持ち味</dd></dl></div>
+      <div class="kcard"><h4>年数表記の意味</h4><p>「12年」などの数字は、ブレンドした中でいちばん若い原酒の熟成年数。12年と書かれていれば、もっと長く熟成した原酒が入っていることもあります。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="style"><h2 class="kh">産地の違い</h2><div class="kgrid">
+      <div class="kcard"><h4>スコッチ</h4><p>スコットランドで3年以上樽熟成させたもの。なかでも<b>スペイサイド</b>はスペイ川流域に蒸溜所が集まる最大の産地で、華やかで甘やかなタイプが多く、シェリー樽熟成の名作が揃っています。</p></div>
+      <div class="kcard"><h4>ジャパニーズ</h4><p>スコッチに学んで1923年の山崎から始まりました。繊細でバランスがよく、日本の樫「ミズナラ」の樽が生む、お香や白檀のような香りは日本ならではの個性です。</p></div>
+      <div class="kcard"><h4>バーボン</h4><p>アメリカ生まれで、原料の51%以上がトウモロコシ。内側を焦がした新しい樽で熟成させるため、バニラやキャラメルの甘く力強い香りが出ます。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="bot"><h2 class="kh">樽の話</h2><div class="kgrid">
+      <div class="kcard"><h4>味の大半は樽で決まる</h4><p>ウイスキーの色と香りの多くは樽から。どんな木で、前に何が入っていたかで、同じ原酒でも別物のように変わります。</p></div>
+      <div class="kcard"><h4>樽の種類と香り</h4><dl class="kdl"><dt>バーボン樽</dt><dd>バニラ、蜂蜜、ココナッツ。明るく甘い</dd><dt>シェリー樽</dt><dd>レーズン、ドライフルーツ、ナッツ。濃厚でコクがある</dd><dt>ワイン樽</dt><dd>赤い果実やチョコレートのニュアンス</dd><dt>ミズナラ樽</dt><dd>お香、白檀、伽羅のような和の香り</dd></dl></div>
+      <div class="kcard"><h4>フィニッシュ（後熟）</h4><p>熟成の最後に別の樽へ移し、香りを足す手法。このお店では、バルヴェニー（シェリー樽）、岩井（赤ワイン樽）、ブルイユ7年（オロロソ・シェリー樽）がそうです。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="br"><h2 class="kh">ブランデー・グラッパ</h2><div class="kgrid">
+      <div class="kcard"><h4>果実から造る蒸留酒</h4><p>ウイスキーが穀物なら、ブランデーは果実。ブドウのワインを蒸留したものがコニャックなど、りんごのお酒（シードル）を蒸留したものがカルヴァドスです。</p></div>
+      <div class="kcard"><h4>コニャック</h4><p>フランス西部コニャック地方で、白ブドウのワインを銅の単式蒸留器で2回蒸留し、オーク樽で熟成。中心の<b>グランド・シャンパーニュ</b>地区は、長期熟成に向く最上の産地とされます。</p></div>
+      <div class="kcard"><h4>カルヴァドス</h4><p>ノルマンディー地方のりんごのブランデー。なかでも<b>ペイ・ドージュ</b>は単式蒸留器で2回蒸留することが決められた、いちばん格上の産地です。</p></div>
+      <div class="kcard"><h4>グラッパ</h4><p>ワインを造ったあとに残るブドウの皮や種（搾りかす）を蒸留した、イタリアのお酒。元のワインのブドウの香りが残るので、ワイン好きの方に人気です。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="enjoy"><h2 class="kh">楽しみ方</h2><div class="kgrid">
+      <div class="kcard"><h4>飲み方</h4><dl class="kdl"><dt>ストレート</dt><dd>香りをいちばん素直に。チェイサー（お水）と交互にどうぞ</dd><dt>加水</dt><dd>数滴のお水で香りがふわっと開く</dd><dt>ロック</dt><dd>冷えて締まった味から、氷が溶けるにつれて香りが変わっていく</dd><dt>ハイボール</dt><dd>ソーダで割って軽やかに。食事にも合わせやすい</dd></dl></div>
+      <div class="kcard"><h4>グラスも大切</h4><p>ストレートは口のすぼまったテイスティンググラスで。香りがグラスの中にとどまり、細かな違いがわかりやすくなります。ブランデーは常温で、手のひらで温めながらゆっくりと。</p></div>
+      <div class="kcard"><h4>リキュールはワインで割っても</h4><p>カシスを白ワインで割ると「キール」、スパークリングワインで割ると「キール・ロワイヤル」。桃のリキュールでも同じように楽しめます。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="trivia"><h2 class="kh">豆知識</h2><div class="kgrid">
+      <div class="kcard"><h4>天使の分け前</h4><p>樽で眠るあいだに、お酒は毎年少しずつ蒸発して減っていきます。この減った分を「天使の分け前（エンジェルズ・シェア）」と呼びます。</p></div>
+      <div class="kcard"><h4>岩井喜一郎とマルス</h4><p>竹鶴政孝をスコットランドに送り出したのが、上司だった岩井喜一郎。竹鶴が持ち帰った実習報告を手に、岩井はのちに本坊酒造のウイスキー造りを指導しました。</p></div>
+      <div class="kcard"><h4>キールの名前の由来</h4><p>ディジョン市長だったキール司教が、地元のカシスとブルゴーニュの白ワインを広めるため、もてなしに使ったのが名前の始まりです。</p></div>
+    </div></section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  気になるお酒をタップすると詳しくご覧いただけます。<br>
+  飲み方のご相談・おすすめはお気軽にスタッフまで。<br>
+  <span class="brand2">FREQUENTE</span>
+</footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="閉じる">×</button>
+  <div id="sheetBody"></div>
+  <div class="nav2"><button id="prev">‹ 前のお酒</button><button id="next">次のお酒 ›</button></div>
+</div>
+
+<script id="guestData" type="application/json">{"logs": []}</script>
+
+<script>
+/* 1ページ統合：ワインリストの中に埋め込まれているときは、記録の読み書きをワインリスト側に任せる */
+const PART = (p=>["wh","br","lq"].includes(p) ? p : "wh")(new URLSearchParams(location.search).get("p"));
+const SUBKEY = PART;
+const SQ = "sq" + PART + "_";
+const SUB = (()=>{ try{ return (window.parent!==window && window.parent.__sub) ? window.parent.__sub : null; }catch(e){ return null; } })();
+/* ---------- お酒のデータ ----------
+   p  = 30ml（ストレート・ロック）税込の価格（仮）
+   p2 = 2つ目の価格表示 [ラベル, 価格]（ハイボール・ソーダ割り＝+200円、ブランデー・グラッパ＝15ml）
+   taste: fruity 果実 / sherry シェリー樽・濃厚 / sweet 甘やか・まろやか / spicy スパイス・樽・スモーク / light 軽やか・爽やか
+   serve: neat ストレート・ロック向き / mix ハイボール・ソーダ割り向き */
+const MIX_PLUS = 200;
+const ITEMS = [
+ {no:1, cat:"jp", img:"yamazaki", name:"山崎", en:"THE YAMAZAKI Single Malt Japanese Whisky", c:"日本", a:"大阪",
+  region:"日本・大阪 ／ サントリー山崎蒸溜所", abv:"43%", ml:700,
+  bot:"シングルモルト。ワイン樽・ミズナラ樽などの原酒をヴァッティング",
+  desc:"1923年に建てられた日本最古のモルトウイスキー蒸溜所の看板。ワイン樽原酒由来のいちごのような甘い果実香に、ミズナラ樽のお香を思わせる余韻が重なる。",
+  tags:["日本最古の蒸溜所","ミズナラ","果実の甘み"], taste:["fruity","sweet"], serve:["neat","mix"], best:"ロック／ハイボール", p:1000},
+ {no:2, cat:"jp", img:"hakushu", name:"白州", en:"THE HAKUSHU Single Malt Japanese Whisky", c:"日本", a:"山梨",
+  region:"日本・山梨 ／ サントリー白州蒸溜所", abv:"43%", ml:700,
+  bot:"シングルモルト。南アルプスの森の中、花崗岩質の軟水で仕込む",
+  desc:"1973年、南アルプスの森に生まれた「森の蒸溜所」。若葉やミントのような青々しい香りに、ほのかなスモーク。ハイボールにすると香りがいちばん生きる一本。",
+  tags:["森の蒸溜所","爽やか","ほのかなスモーク"], taste:["light","spicy"], serve:["mix","neat"], best:"ハイボール（ミントの葉を添えて）", p:1000},
+ {no:3, cat:"jp", img:"hibiki", name:"響 JAPANESE HARMONY", en:"HIBIKI Japanese Harmony", c:"日本", a:"大阪",
+  region:"日本 ／ サントリー（山崎・白州・知多の原酒をブレンド）", abv:"43%", ml:700,
+  bot:"ブレンデッド。モルト原酒とグレーン原酒、ミズナラ樽原酒など",
+  desc:"サントリーの3つの蒸溜所の原酒を重ねたブレンデッド。ローズやライチを思わせる華やかな香りと、蜂蜜のような柔らかい甘み。角のない、やさしい口当たり。",
+  tags:["ブレンデッド","華やか","まろやか"], taste:["sweet","fruity"], serve:["neat","mix"], best:"ストレート／ロック", p:1100},
+ {no:4, cat:"jp", img:"iwai", name:"岩井トラディション", en:"IWAI TRADITION Blended Whisky", c:"日本", a:"長野",
+  region:"日本・長野 ／ 本坊酒造 マルス駒ヶ岳蒸溜所", abv:"40%", ml:750,
+  bot:"ブレンデッド。バーボン樽・シェリー樽などで熟成",
+  desc:"竹鶴政孝をスコットランドへ送り出した岩井喜一郎の名を冠したブレンデッド。中央アルプスの麓で造られる、ふくよかな甘みとほのかなピート香。気軽に楽しめる一杯。",
+  tags:["信州","ほのかなピート","気軽に"], taste:["sweet","spicy"], serve:["mix","neat"], best:"ハイボール", p:800},
+ {no:5, cat:"jp", img:"iwaiwine", name:"岩井トラディション ワインカスクフィニッシュ", en:"IWAI TRADITION Wine Cask Finish", c:"日本", a:"長野",
+  region:"日本・長野 ／ 本坊酒造 マルス駒ヶ岳蒸溜所", abv:"40%", ml:750,
+  bot:"岩井トラディションを、自社の山梨マルスワイナリーの赤ワイン樽で1年以上後熟",
+  desc:"ウイスキーとワインの両方を造る本坊酒造ならではの限定品。赤ワイン樽で仕上げることで、赤い果実やチョコレート、バニラの香りが加わる。ワイン好きの方にも。",
+  tags:["限定品","赤ワイン樽","ワイン好きの方に"], taste:["fruity","sweet"], serve:["neat","mix"], best:"ストレート／ロック", p:900},
+ {no:6, cat:"sc", img:"macallan", name:"ザ・マッカラン 12年 ダブルカスク", en:"THE MACALLAN 12 Years Old Double Cask", c:"イギリス", a:"スペイサイド",
+  region:"スコットランド・スペイサイド", abv:"40%", ml:700,
+  bot:"シングルモルト。シェリーで味付けしたアメリカンオークとヨーロピアンオークの樽で熟成",
+  desc:"シェリー樽熟成で知られるスペイサイドの名門。2種類のオーク樽を組み合わせ、蜂蜜と柑橘、バニラにドライフルーツが重なる、甘くまろやかな味わい。",
+  tags:["シェリー樽","名門","蜂蜜・柑橘"], taste:["sherry","sweet"], serve:["neat"], best:"ストレート／ロック", p:1700},
+ {no:7, cat:"sc", img:"balvenie", name:"バルヴェニー 12年 ダブルウッド", en:"THE BALVENIE DoubleWood 12 Years", c:"イギリス", a:"スペイサイド",
+  region:"スコットランド・スペイサイド（ダフタウン）", abv:"40%", ml:700,
+  bot:"シングルモルト。バーボン樽で熟成後、シェリー樽で後熟",
+  desc:"今も自社で大麦を育て、フロアモルティングを続ける数少ない蒸溜所。2つの樽を使い分けて、蜂蜜とバニラの甘みにシェリー樽のドライフルーツ感を重ねている。",
+  tags:["2つの樽","蜂蜜・バニラ","はじめての方に"], taste:["sweet","sherry"], serve:["neat","mix"], best:"ストレート／ロック", p:1300},
+ {no:8, cat:"sc", img:"dailuaine", name:"ダルユーイン 16年 花と動物シリーズ", en:"DAILUAINE 16 Years — Flora & Fauna", c:"イギリス", a:"スペイサイド",
+  region:"スコットランド・スペイサイド", abv:"43%", ml:700,
+  bot:"シングルモルト。シェリー樽原酒を多く使う",
+  desc:"ゲール語で「緑の谷」を意味する1852年創業の蒸溜所。ほとんどがブレンド用に使われる原酒を、16年熟成のシングルモルトとして詰めた希少な一本。シェリー樽由来の濃厚でコクのある味わい。",
+  tags:["希少","シェリー樽","濃厚"], taste:["sherry","spicy"], serve:["neat"], best:"ストレート", p:1400},
+ {no:9, cat:"sc", img:"ballantines", name:"バランタイン 17年", en:"BALLANTINE'S 17 Years", c:"イギリス", a:"スコットランド",
+  region:"スコットランド ／ ブレンデッド", abv:"40%", ml:700,
+  bot:"ブレンデッド。17年以上熟成させた40種以上のモルト・グレーン原酒",
+  desc:"1937年の誕生以来、ブレンデッド・スコッチの最高峰のひとつとされる銘柄。蜂蜜やバニラの甘さに、ほのかなスモークとオークの香りがきれいにまとまっている。",
+  tags:["ブレンデッド","17年熟成","バランス"], taste:["sweet","spicy"], serve:["neat","mix"], best:"ストレート／ロック", p:1400},
+ {no:10, cat:"us", img:"woodford", name:"ウッドフォードリザーブ", en:"WOODFORD RESERVE Distiller's Select", c:"アメリカ", a:"ケンタッキー",
+  region:"アメリカ・ケンタッキー", abv:"43.2%", ml:750,
+  bot:"ケンタッキー・ストレート・バーボン。トウモロコシ主体、内側を焦がした新樽で熟成",
+  desc:"ケンタッキーの歴史ある蒸溜所で造られるプレミアム・バーボン。キャラメルやトフィーの甘さに、ドライフルーツとスパイス。力強いのに後味はなめらか。",
+  tags:["バーボン","キャラメル","スパイス"], taste:["sweet","spicy"], serve:["neat","mix"], best:"ロック／ハイボール", p:900},
+ {no:11, cat:"br", img:"breuil7", name:"シャトー・デュ・ブルイユ 7年 オロロソ・シェリーフィニッシュ", en:"CHÂTEAU DU BREUIL Calvados Pays d'Auge 7 Ans — Finition Fût de Sherry Oloroso", c:"フランス", a:"ノルマンディー",
+  region:"フランス・ノルマンディー ／ カルヴァドス・ペイ・ドージュ", abv:"41%", ml:700,
+  bot:"りんご（シードル）の蒸留酒。オーク樽で熟成後、オロロソ・シェリー樽で仕上げ",
+  desc:"りんごの名産地ペイ・ドージュの古城で造られるカルヴァドスの限定版。焼きりんごの甘い香りに、シェリー樽のナッツやドライフルーツが加わる。",
+  tags:["限定エディション","りんご","シェリー樽"], taste:["fruity","sherry"], serve:["neat"], best:"ストレート（食後に）", p:1100},
+ {no:12, cat:"br", img:"breuil17", name:"シャトー・デュ・ブルイユ 17年", en:"CHÂTEAU DU BREUIL Calvados Pays d'Auge 17 Ans d'Âge", c:"フランス", a:"ノルマンディー",
+  region:"フランス・ノルマンディー ／ カルヴァドス・ペイ・ドージュ", abv:"46%", ml:700,
+  bot:"りんご（シードル）を2回蒸留し、オーク樽で17年以上熟成",
+  desc:"遊び心のあるアートラベルの長期熟成カルヴァドス。熟したりんごと蜂蜜、樽のスパイスが溶け合い、46%の度数でも驚くほどなめらか。余韻が長く続く。",
+  tags:["長期熟成","アートラベル","りんご・蜂蜜"], taste:["fruity","spicy"], serve:["neat"], best:"ストレート", p:2500},
+ {no:13, cat:"br", img:"delamain", name:"デラマン プレイアード ドメーヌ・ラ・ランボディー", en:"DELAMAIN Pléiade — Domaine La Rambaudie, Cognac Grande Champagne", c:"フランス", a:"コニャック",
+  region:"フランス・コニャック（グランド・シャンパーニュ／マラヴィル村）", abv:"45%", ml:700,
+  bot:"ユニ・ブランのブランデー。単一ドメーヌ・単一樽、XO。砂糖・カラメル無添加（2024年6月瓶詰め）",
+  desc:"コニャック最上の地区グランド・シャンパーニュだけを扱う老舗デラマンが、ひとつの畑のひとつの樽だけを詰めた限定シリーズ。ドライフルーツやプラム、スパイス、キャラメルが幾重にも広がる。",
+  tags:["単一樽","XO","グランド・シャンパーニュ"], taste:["fruity","spicy"], serve:["neat"], best:"ストレート（常温で）", p:4100},
+ {no:14, cat:"br", img:"grappa", name:"グラッパ・ディ・ボルゲリ サッシカイア 2019", en:"GRAPPA DI BOLGHERI SASSICAIA 2019 — Jacopo Poli", c:"イタリア", a:"トスカーナ",
+  region:"イタリア・トスカーナ（ボルゲリ）／ 蒸留：ヴェネト州 ポーリ蒸留所", abv:"40%", ml:500,
+  bot:"サッシカイア（カベルネ・ソーヴィニヨン、カベルネ・フラン）の搾りかすを銅の真空蒸留器で蒸留",
+  desc:"イタリアを代表する赤ワイン、サッシカイアのブドウの搾りかすから造るグラッパ。1898年創業の名門ポーリが蒸留。カベルネ由来の果実とハーブの香りが上品に立つ。30周年記念の特別ラベル。",
+  tags:["サッシカイア","2019年","ワイン好きの方に"], taste:["fruity","light"], serve:["neat"], best:"ストレート（食後に）", p:2900},
+ {no:15, cat:"lq", img:"cassis", name:"クレーム・ド・カシス・ド・ディジョン", en:"PHILIPPE DE BOURGOGNE Crème de Cassis de Dijon", c:"フランス", a:"ブルゴーニュ",
+  region:"フランス・ブルゴーニュ（ディジョン）", abv:"20%", ml:700,
+  bot:"カシス（黒すぐり）の果実を漬け込んだリキュール",
+  desc:"カシスの本場ディジョンの名を名乗れるクレーム・ド・カシス。濃厚な甘酸っぱさと深い果実味。白ワインで割れば、ディジョン生まれのカクテル「キール」に。",
+  tags:["カシス","ブルゴーニュ","キール"], taste:["fruity","sweet"], serve:["mix"], best:"カシスソーダ／キール（白ワイン割り）", p:800},
+ {no:16, cat:"lq", img:"peche", name:"クロ・デュ・シャトー ペシュ・ド・ヴィーニュ", en:"PHILIPPE DE BOURGOGNE Clos du Château — Pêche de Vigne, Liqueur Rare", c:"フランス", a:"ブルゴーニュ",
+  region:"フランス・ブルゴーニュ", abv:"18%", ml:700,
+  bot:"ブドウ畑に植えられた小ぶりの桃「ペシュ・ド・ヴィーニュ」のリキュール",
+  desc:"「ブドウ畑の桃」と呼ばれる、果肉の赤い小さな桃を使ったリキュール。完熟した桃の甘い香りと、きれいな酸味。ソーダや白ワインで割ると華やかに。",
+  tags:["桃","華やか","ワインで割っても"], taste:["fruity","sweet"], serve:["mix","neat"], best:"ソーダ割り／白ワイン割り", p:800},
+];
+ITEMS.forEach(w=>{
+  if(w.cat==="br") w.p2 = ["15ml", Math.ceil(w.p/2/100)*100];
+  else if(w.cat==="lq") w.p2 = ["ソーダ割り", w.p+MIX_PLUS];
+  else w.p2 = ["ハイボール", w.p+MIX_PLUS];
+});
+const CATS = [{cat:"jp", jp:"ジャパニーズウイスキー", en:"JAPANESE WHISKY"},{cat:"sc", jp:"スコッチウイスキー", en:"SCOTCH WHISKY"},{cat:"us", jp:"バーボン", en:"BOURBON"},{cat:"br", jp:"ブランデー・グラッパ", en:"BRANDY & GRAPPA"},{cat:"lq", jp:"リキュール", en:"LIQUEUR"}];
+const KIND = {jp:"JAPANESE WHISKY", sc:"SCOTCH WHISKY", us:"KENTUCKY BOURBON", br:"BRANDY & GRAPPA", lq:"LIQUEUR"};
+const KTYPE = {jp:"whisky", sc:"whisky", us:"whisky", br:"brandy", lq:"liqueur"};
+/* ウイスキー（wh）・ブランデー（br）・リキュール（lq）で分けて表示 */
+const PART_CATS = PART==="wh" ? ["jp","sc","us"] : [PART];
+{ const k1 = ITEMS.filter(w=>PART_CATS.includes(w.cat)); ITEMS.length = 0; ITEMS.push(...k1); ITEMS.forEach((w,i)=>w.no=i+1);
+  const k2 = CATS.filter(c=>PART_CATS.includes(c.cat)); CATS.length = 0; CATS.push(...k2); }
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yen = n => "¥" + n.toLocaleString("ja-JP");
+document.getElementById("stockN").textContent = ITEMS.length;
+
+/* ---------- お客さまの記録データ（ページ内に保存） ---------- */
+const G = (()=>{ const g0 = SUB ? SUB.get(SUBKEY) : JSON.parse(document.getElementById("guestData").textContent);
+  const names = new Set(ITEMS.map(w=>w.name)); return Object.assign({}, g0, {logs: (g0.logs||[]).filter(l=>names.has(l.n))}); })();
+G.logs = G.logs || [];
+let EDIT = false;
+const gKey = w => "S:" + w.name;
+function thumb(img, cls){ return `<div class="${cls}"><img alt="" src="img/${img}.jpg"></div>`; }
+
+function priceHTML(w){ return ""; }
+function cardHTML(w){
+  return `<article class="card" data-cat="${w.cat}" data-no="${w.no}">
+    <div class="top"><div class="no">${w.no}</div><div>
+      <div class="name">${w.name}</div><div class="region">${w.region} ／ ${w.abv}</div>${badge(gKey(w))}</div>${thumb(w.img,"cth")}</div>
+    <p class="desc">${w.desc}</p>
+    <div class="tags">${w.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <div class="best">おすすめ：${w.best}</div>
+    ${priceHTML(w)}</article>`;
+}
+function renderMain(){
+  document.getElementById("main").innerHTML = CATS.map(s=>`<section data-sec="${s.cat}"><h2>${s.jp}<em>${s.en}</em></h2><div class="grid">${ITEMS.filter(w=>w.cat===s.cat).map(cardHTML).join("")}</div></section>`).join("")
+   + `<p class="note" style="margin-top:26px;text-align:center">${({wh:`ストレート・ロック・ハイボールでお出しできます。`, br:`15mlでもお出しします。`, lq:`ストレート・ロック・ソーダ割りでお出しできます。白ワインやスパークリングワインで割ることもできます。`})[PART]}</p>`;
+  applyToday();
+}
+let tTab = "all";
+function applyToday(){
+  const ar = document.getElementById("tAroma").value, sv = document.getElementById("tServe").value, pr = +document.getElementById("tPrice").value || 0;
+  let shown = 0;
+  document.querySelectorAll("#main .card").forEach(c=>{
+    const w = ITEMS.find(x=>x.no===+c.dataset.no);
+    const ok = (tTab==="all"||w.cat===tTab) && (!ar||w.taste.includes(ar)) && (!sv||w.serve.includes(sv))
+      && (!pr || (pr===9999 ? w.p>=1600 : w.p<=pr));
+    c.classList.toggle("hidden", !ok); if(ok) shown++;
+  });
+  document.querySelectorAll("#main section").forEach(s=>s.classList.toggle("hidden", !s.querySelector(".card:not(.hidden)")));
+  document.getElementById("tEmpty").classList.toggle("hidden", shown>0);
+}
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b = e.target.closest(".tab"); if(!b) return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t===b));
+  tTab = b.dataset.f; applyToday();
+});
+["tAroma","tServe","tPrice"].forEach(id=>document.getElementById(id).addEventListener("change", applyToday));
+
+/* ---------- モード切り替え ---------- */
+document.getElementById("modes").addEventListener("click", e=>{
+  const b = e.target.closest(".mode"); if(!b) return; setMode(b.dataset.m);
+});
+function setMode(m, opts){
+  opts = opts || {};
+  document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("on", x.dataset.m===m));
+  ["today","finder","map","guests","vchart"].forEach(id=>document.getElementById(id).classList.toggle("hidden", id!==m));
+  if(m==="guests") renderGuests();
+  if(m==="map" && !opts.keepMap) openMap();
+  try{ sessionStorage.setItem(SQ+"mode", m); }catch(e){}
+  window.scrollTo({top:0});
+}
+
+/* ---------- 詳細シート ---------- */
+const veil = document.getElementById("veil"), sheet = document.getElementById("sheet"), body = document.getElementById("sheetBody");
+let ctx = null, cur = -1;
+function renderItem(no){
+  const w = ITEMS.find(x=>x.no===no);
+  const rows = [["産地",w.region],["度数",w.abv],["容量",w.ml+"ml"],["造り",w.bot],["おすすめ",w.best]];
+  return `<div class="kind">No.${w.no} · ${KIND[w.cat]}</div>${thumb(w.img,"hero")}<div class="prod">${esc(w.en)}</div><h3>${w.name}</h3>
+    <p class="desc">${w.desc}</p>
+    <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    <div class="tags">${w.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <button class="tomap" type="button" data-map="${w.no}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(w.a)}を地図で見る ›</button>${priceHTML(w)}
+    <div class="ask">ご注文・飲み方のご相談はスタッフまでお声がけください</div>${reviewsHTML(gKey(w), w.name)}`;
+}
+function show(){
+  body.innerHTML = ctx.render(ctx.list[cur]);
+  document.getElementById("prev").disabled = cur<=0;
+  document.getElementById("next").disabled = cur>=ctx.list.length-1;
+  veil.classList.add("on"); sheet.classList.add("on"); sheet.scrollTop = 0;
+}
+function openGin(list, no){ ctx = {list, render:renderItem}; cur = list.indexOf(no); show(); }
+function close(){ veil.classList.remove("on"); sheet.classList.remove("on"); }
+document.getElementById("main").addEventListener("click", e=>{
+  const c = e.target.closest(".card"); if(!c) return;
+  openGin([...document.querySelectorAll("#main .card:not(.hidden)")].map(x=>+x.dataset.no), +c.dataset.no);
+});
+veil.addEventListener("click", close);
+document.getElementById("close").addEventListener("click", close);
+const go = d => { const n = cur+d; if(ctx && n>=0 && n<ctx.list.length){ cur=n; show(); } };
+document.getElementById("prev").addEventListener("click", ()=>go(-1));
+document.getElementById("next").addEventListener("click", ()=>go(1));
+let sx=null;
+sheet.addEventListener("touchstart", e=>{ sx=e.touches[0].clientX; }, {passive:true});
+sheet.addEventListener("touchend", e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(dx<-60) go(1); if(dx>60) go(-1); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") close(); });
+
+/* ---------- 3問で探す ---------- */
+const FD = {serve:null, aroma:null, area:null};
+document.getElementById("finder").addEventListener("click", e=>{
+  const o = e.target.closest(".fopt");
+  if(o){ const q = o.closest(".fq").dataset.q; FD[q] = o.dataset.v;
+    o.parentNode.querySelectorAll(".fopt").forEach(x=>x.classList.toggle("on", x===o)); fdRun(); return; }
+  if(e.target.closest("#fReset")){ FD.serve=FD.aroma=FD.area=null; document.querySelectorAll("#finder .fopt").forEach(x=>x.classList.remove("on")); fdRun(); }
+});
+function fdRun(){
+  const out = document.getElementById("fOut"), sum = document.getElementById("fSum");
+  const n = Object.values(FD).filter(Boolean).length;
+  if(!n){ sum.textContent = (PART==="wh" ? "3" : "2") + "つの質問を選んでください"; out.innerHTML = `<p class="fwait">質問を選ぶと、ここにおすすめが表示されます。</p>`; return; }
+  const scored = ITEMS.map(w=>{
+    let s = 0;
+    if(FD.serve && FD.serve!=="any") s += w.serve[0]===FD.serve ? 3 : w.serve.includes(FD.serve) ? 2 : 0;
+    if(FD.aroma) s += w.taste[0]===FD.aroma ? 4 : w.taste.includes(FD.aroma) ? 3 : 0;
+    const areaOK = !FD.area || FD.area==="any" || KTYPE[w.cat]===FD.area || w.cat===FD.area;
+    return {w, s, areaOK};
+  }).filter(x=>x.areaOK);
+  const top = scored.filter(x=>x.s>0 || (!FD.aroma && (!FD.serve||FD.serve==="any"))).sort((a,b)=>b.s-a.s || a.w.p-b.w.p);
+  sum.innerHTML = `ぴったりのお酒 <b>${top.length}</b> 本`;
+  out.innerHTML = top.length ? `<p class="fnote">上から順に、お好みに近いものです。</p><div class="grid">${top.map(x=>cardHTML(x.w)).join("")}</div>`
+    : `<p class="fwait">この組み合わせのお酒は今ありません。条件を変えるか、スタッフにご相談ください。</p>`;
+  out._list = top.map(x=>x.w.no);
+}
+document.getElementById("fOut").addEventListener("click", e=>{
+  const c = e.target.closest(".card"); if(c) openGin(e.currentTarget._list, +c.dataset.no);
+});
+
+/* ---------- 地図で探す ---------- */
+const EU_C = new Set(["イギリス","フランス","イタリア"]);
+let GEO = null, mView = "world", mPin = null;
+const TOWN = {"yamazaki":"島本町","hibiki":"島本町","hakushu":"北杜市","iwai":"宮田村","iwaiwine":"宮田村","macallan":"クレイゲラキ","balvenie":"ダフタウン","dailuaine":"カロン","woodford":"ヴェルサイユ","breuil7":"ブルイユ・アン・オージュ","breuil17":"ブルイユ・アン・オージュ","delamain":"マラヴィル"};
+ITEMS.forEach(w=>{ w.town = TOWN[w.img] || ""; });
+const pinMatch = (f, w) => f.towns ? f.towns.includes(w.town) : f.eu ? EU_C.has(w.c) : (w.c===f.c && (!f.a || w.a===f.a));
+function openMap(cb){
+  if(GEO){ if(cb) cb(); else drawMap(); return; }
+  document.getElementById("mapbox").insertAdjacentHTML("afterbegin", `<p class="empty2" style="padding:60px 0;text-align:center" id="mload">地図を読み込んでいます…</p>`);
+  const sc = document.createElement("script"); sc.src = "map.js";
+  sc.onload = ()=>{ GEO = window.__GEO; const l=document.getElementById("mload"); if(l) l.remove(); if(cb) cb(); else drawMap(); };
+  document.head.appendChild(sc);
+}
+const pinsOf = v => v.pins.map(p=>(PART==="wh" && p.id==="w-eu") ? {...p, go:"uk", label:"スコットランド"} : p).map(p=>({...p, n: ITEMS.filter(w=>pinMatch(p.f,w)).length})).filter(p=>p.n);
+
+function lblW(t, fs){ let w = 0; for(const ch of t) w += /[\x00-\x7F]/.test(ch) ? (ch===" "?fs*.3:fs*.6) : fs*1.02; return w; }
+function layoutLabels(items, W, H, fs){
+  const placed = [], res = new Array(items.length);
+  const order = items.map((_, i)=>i).sort((a, b)=>items[b].n - items[a].n);
+  const cost = b => { let s = 0;
+    if(b.x0 < 2 || b.x1 > W-2 || b.y0 < 2 || b.y1 > H-2) s += 1e6;
+    for(const q of placed){ const ox = Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0), oy = Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0); if(ox>0 && oy>0) s += ox*oy*4; }
+    for(const c of items){ const cx = Math.max(b.x0, Math.min(c.x, b.x1)), cy = Math.max(b.y0, Math.min(c.y, b.y1)); const d = Math.hypot(cx-c.x, cy-c.y); if(d < c.r) s += (c.r-d)*fs*2; }
+    return s; };
+  for(const i of order){
+    const it = items[i], w = lblW(it.t, fs) + fs*.2, h = fs*1.2, g = it.r + 5, d = g*.72;
+    const c = [["R", it.x+g, it.y-h/2], ["L", it.x-g-w, it.y-h/2], ["TR", it.x+d, it.y-d-h], ["BR", it.x+d, it.y+d], ["TL", it.x-d-w, it.y-d-h], ["BL", it.x-d-w, it.y+d], ["T", it.x-w/2, it.y-g-h], ["B", it.x-w/2, it.y+g]];
+    if(it.side==="L"){ [c[0], c[1]] = [c[1], c[0]]; [c[2], c[4]] = [c[4], c[2]]; [c[3], c[5]] = [c[5], c[3]]; }
+    let best = null, bs = Infinity;
+    for(const [, x0, y0] of c){ const b = {x0, y0, x1: x0+w, y1: y0+h}; const s = cost(b); if(s < bs){ bs = s; best = b; } if(s === 0) break; }
+    const dx = best.x0 < 2 ? 2-best.x0 : best.x1 > W-2 ? W-2-best.x1 : 0; best.x0 += dx; best.x1 += dx;
+    const dy = best.y0 < 2 ? 2-best.y0 : best.y1 > H-2 ? H-2-best.y1 : 0; best.y0 += dy; best.y1 += dy;
+    placed.push(best); res[i] = {x: best.x0 - it.x, y: best.y0 + h*.8 - it.y};
+  }
+  return res;
+}
+function drawMap(){
+  const v = GEO[mView];
+  document.querySelectorAll("#scopes .chip").forEach(c=>c.classList.toggle("on", c.dataset.v===mView));
+  const pins = pinsOf(v), max = Math.max(...pins.map(p=>p.n), 1);
+  const fs0 = mView==="world" ? 20 : 26, cw = document.getElementById("mapbox").clientWidth || v.w;
+  const fs = Math.min(42, Math.max(fs0, Math.round(14*v.w/cw))), ks = Math.min(1.5, fs/fs0);
+  const RAD = pins.map(p=>(12 + 20*Math.sqrt(p.n/max))*ks);
+  const LB = layoutLabels(pins.map((p,i)=>({x:p.x, y:p.y, r:RAD[i], t:p.label+" "+p.n, side:p.side, n:p.n})), v.w, v.h, fs);
+  const pinSvg = pins.map((p,i)=>{
+    const r = RAD[i];
+    const L = p.side==="L", tx = L ? -(r+8) : (r+8);
+    return `<g class="pin${p.go?" go":""}${mPin===p.id?" on":""}" data-id="${p.id}" transform="translate(${p.x},${p.y})" role="button" aria-label="${esc(p.label)} ${p.n}本">
+      <circle class="b" r="${r.toFixed(1)}"/><circle class="d" r="4"/><circle r="${Math.max(r,26).toFixed(1)}" fill="transparent"/>
+      <text x="${LB[i].x.toFixed(1)}" y="${LB[i].y.toFixed(1)}" text-anchor="start" font-size="${fs}">${esc(p.label)} <tspan class="n" font-size="${fs+4}">${p.n}</tspan></text></g>`;
+  }).join("");
+  const box = document.getElementById("mapbox");
+  box.querySelectorAll("svg").forEach(x=>x.remove());
+  box.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${v.w} ${v.h}" xmlns="http://www.w3.org/2000/svg">${v.paths.map(([c,d])=>`<path class="${c}" d="${d}"/>`).join("")}${(v.cities||[]).map(c=>`<g class="city" transform="translate(${c.x},${c.y})"><circle r="3.5"/><text x="7" y="5">${esc(c.l)}</text></g>`).join("")}${pinSvg}</svg>`);
+  renderPanel();
+}
+
+function updMapUp(){
+  const box = document.getElementById("mapbox"); if(!box || !GEO) return;
+  let b = document.getElementById("mapup");
+  if(!b){ b = document.createElement("button"); b.type = "button"; b.id = "mapup"; b.className = "mapup"; box.appendChild(b);
+    b.addEventListener("click", e=>{ e.stopPropagation();
+      if(mPin){ mPin = null; if(typeof mKind!=="undefined") mKind = ""; drawMap(); return; }
+      const p = GEO[mView] && GEO[mView].parent; if(p){ mView = p; mPin = null; if(typeof mKind!=="undefined") mKind = ""; drawMap(); } }); }
+  const v = GEO[mView] || {};
+  const nm = k => (GEO[k] && GEO[k].title) || ({world:"世界",eu:"ヨーロッパ",fr:"フランス",it:"イタリア",uk:"イギリス",jp:"日本",ky:"九州"})[k] || "";
+  if(mPin){ b.textContent = "‹ 戻る"; b.hidden = false; }
+  else if(v.parent){ b.textContent = "‹ " + nm(v.parent) + "の地図に戻る"; b.hidden = false; }
+  else b.hidden = true;
+}
+function renderPanel(){
+  updMapUp();
+  const el = document.getElementById("mpanel"), v = GEO[mView], pins = pinsOf(v);
+  const p = pins.find(x=>x.id===mPin);
+  if(!p){
+    const title = v.title ? v.title + "のお酒" : {world: ({wh:"世界のウイスキー",br:"世界のブランデー・グラッパ",lq:"世界のリキュール"})[PART], eu:"ヨーロッパのお酒", uk:"スコットランドのウイスキー", jp:"日本のウイスキー"}[mView];
+    const up = v.parent ? `<button class="mup" id="mup">‹ ${esc(GEO[v.parent].title || ({world:"世界",eu:"ヨーロッパ",uk:"イギリス",jp:"日本"})[v.parent])}の地図に戻る</button>` : "";
+    el.innerHTML = `${up}<h3>${title}</h3><p class="lead">${v.title ? (v.paths.some(q=>q[0]==="mt") ? "色のついた場所に造り手があります。" : "") + "ピンをタップすると絞り込めます。" : "産地をタップすると、その産地の地図とお酒が見られます。"}</p>
+      <div class="rlist">${pins.sort((a,b)=>b.n-a.n).map(x=>`<button data-id="${x.id}">${esc(x.label)}${x.go?" ›":""}<b>${x.n}</b></button>`).join("")}</div>`;
+    if(v.title){
+      const all = ITEMS.filter(w=>pins.some(q=>pinMatch(q.f,w)));
+      el.querySelector("h3").insertAdjacentHTML("beforeend", `<small>${all.length}本</small>`);
+      el.insertAdjacentHTML("beforeend", `<div class="msub">IN STOCK · ${esc(v.title)}のお酒</div><div class="mrows">${all.map(w=>`<div class="mt2" data-cat="${w.cat}" data-t="${w.no}">${thumb(w.img,"th")}<div><div class="nm">${w.name}</div><div class="mt">${w.region}</div>${badge(gKey(w))}</div></div>`).join("")}</div>`);
+      el._list = all.map(w=>w.no);
+    }
+    return;
+  }
+  const gs = ITEMS.filter(w=>pinMatch(p.f,w));
+  el.innerHTML = `<h3>${esc(p.label)}<small>${gs.length}本</small></h3>
+    <div class="msub">IN STOCK · 在庫リスト</div><div class="mrows">${gs.map(w=>`<div class="mt2" data-cat="${w.cat}" data-t="${w.no}">${thumb(w.img,"th")}<div><div class="nm">${w.name}</div><div class="mt">${w.region} ／ ${w.abv}</div>${badge(gKey(w))}</div></div>`).join("")}</div>
+    <button class="mmore" id="mback" style="border-color:var(--line);color:var(--mute)">‹ 産地の一覧に戻る</button>`;
+  el._list = gs.map(w=>w.no);
+}
+document.getElementById("scopes").addEventListener("click", e=>{
+  const b = e.target.closest(".chip"); if(!b) return; mView = b.dataset.v; mPin = null; drawMap();
+});
+function pickPin(id){
+  const p = pinsOf(GEO[mView]).find(x=>x.id===id); if(!p) return;
+  if(p.go){ mView = p.go; mPin = null; drawMap(); return; }
+  mPin = (mPin===id) ? null : id;
+  document.querySelectorAll("#mapbox .pin").forEach(g=>g.classList.toggle("on", g.dataset.id===mPin));
+  renderPanel();
+  if(mPin && window.innerWidth<=900) document.getElementById("mpanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.getElementById("mapbox").addEventListener("click", e=>{ const g = e.target.closest(".pin"); if(g) pickPin(g.dataset.id); });
+document.getElementById("mpanel").addEventListener("click", e=>{
+  const el = document.getElementById("mpanel");
+  const rb = e.target.closest(".rlist button"); if(rb){ pickPin(rb.dataset.id); return; }
+  if(e.target.closest("#mup")){ mView = GEO[mView].parent; mPin = null; drawMap(); return; }
+  if(e.target.closest("#mback")){ mPin = null; document.querySelectorAll("#mapbox .pin").forEach(g=>g.classList.remove("on")); renderPanel(); return; }
+  const t = e.target.closest(".mt2"); if(t) openGin(el._list, +t.dataset.t);
+});
+
+/* お酒の詳細から地図の産地へ */
+function showOnMap(no){
+  const w = ITEMS.find(x=>x.no===no); if(!w) return;
+  close(); setMode("map", {keepMap:true});
+  openMap(()=>{
+    for(const v of [...Object.keys(GEO).filter(k=>!["world","eu","uk","jp"].includes(k)),"jp","uk","eu","world"]){
+      const p = GEO[v].pins.find(p=>!p.go && pinMatch(p.f, w));
+      if(p){ mView = v; mPin = p.id; break; }
+    }
+    drawMap();
+    if(window.innerWidth<=900) document.getElementById("mpanel").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+body.addEventListener("click", e=>{ const b = e.target.closest(".tomap"); if(b) showOnMap(+b.dataset.map); });
+
+/* ---------- お客さまの記録（ペンネーム・評価） ---------- */
+let saving = false;
+const ADDED = new Set(), DELETED = new Set();
+function badge(k){
+  const l = G.logs.filter(x=>x.k===k); if(!l.length) return "";
+  const a = avgOf(l);
+  return `<div class="rt"><span class="stars">★</span>${a||"–"}<small>（${l.length}件）</small></div>`;
+}
+function hon(g){ return esc(g)+(/様$/.test(g)?"":"さん"); }
+function avgOf(l){ const r=l.filter(x=>typeof x.s==="number"); return r.length ? (r.reduce((s,x)=>s+x.s,0)/r.length).toFixed(1) : ""; }
+const starStr = n => typeof n!=="number" ? `<span class="stars"><span class="off" style="font-size:.85em">評価なし</span></span>`
+  : `<span class="stars">${"★".repeat(n)}<span class="off">${"★".repeat(5-n)}</span></span>`;
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtD = d => d ? d.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日") : "";
+function reviewsHTML(k, name){
+  const l = G.logs.filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d));
+  const avg = avgOf(l);
+  let h = `<div class="rv"><h4>お客さまの評価${l.length?`<small>${avg?`平均 ★${avg}・`:""}${l.length}件</small>`:""}</h4>`;
+  h += l.length ? `<div class="rvl">${l.map(x=>`<div class="rvi"><span class="who">${hon(x.g)}</span>${starStr(x.s)}<span class="dt">${fmtD(x.d)}${EDIT?` <button class="del" data-del="${x.id}" aria-label="この記録を削除">×</button>`:""}</span>${x.c?`<span class="cm">${esc(x.c)}</span>`:""}</div>`).join("")}</div>`
+               : `<p class="empty2">まだ評価はありません。</p>`;
+  if(EDIT){
+    const names = [...new Set(G.logs.map(x=>x.g))].sort((a,b)=>a.localeCompare(b,"ja"));
+    h += `<form class="rform" data-k="${esc(k)}" data-n="${esc(name)}">
+      <div class="lbl">記録をつける（スタッフ用）</div>
+      <div class="line"><input name="g" list="gnames" placeholder="ペンネーム" maxlength="20" required aria-label="ペンネーム"><input name="d" type="date" value="${today()}" aria-label="日付"></div>
+      <datalist id="gnames">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+      <div class="sp" role="radiogroup" aria-label="星の数">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-label="星${i}つ">★</button>`).join("")}</div>
+      <input name="c" placeholder="ひとこと（任意）" maxlength="60" aria-label="ひとこと">
+      <button class="save" type="submit" disabled>保存する</button>
+      <div class="msg" aria-live="polite"></div>
+    </form>`;
+  }
+  return h + `</div>`;
+}
+body.addEventListener("click", e=>{
+  const sb = e.target.closest(".sp button");
+  if(sb){ const f = sb.closest("form"); f.dataset.s = sb.dataset.s;
+    f.querySelectorAll(".sp button").forEach(x=>x.classList.toggle("on", +x.dataset.s <= +sb.dataset.s));
+    f.querySelector(".save").disabled = !f.g.value.trim(); return; }
+  const db = e.target.closest("[data-del]"); if(db) removeLog(db.dataset.del, db);
+});
+body.addEventListener("input", e=>{ const f=e.target.closest("form.rform"); if(f) f.querySelector(".save").disabled = !f.g.value.trim(); });
+body.addEventListener("submit", e=>{
+  const f = e.target.closest("form.rform"); if(!f) return; e.preventDefault();
+  const g = f.g.value.trim().replace(/さん$/,""); const s = f.dataset.s ? +f.dataset.s : null;
+  if(!g) return;
+  const nid = Date.now().toString(36)+Math.random().toString(36).slice(2,6); ADDED.add(nid);
+  G.logs.push({id:nid, g, k:f.dataset.k, n:f.dataset.n, s, d:f.d.value||today(), c:f.c.value.trim()});
+  saveAll(f.querySelector(".msg"), "保存しました");
+});
+function removeLog(id, el){
+  if(el.dataset.confirm!=="1"){ el.dataset.confirm="1"; el.textContent="削除する"; return; }
+  DELETED.add(id); ADDED.delete(id); G.logs = G.logs.filter(l=>l.id!==id);
+  saveAll(null, "削除しました");
+}
+async function saveAll(msgEl, done){
+  if(saving) return; saving = true;
+  const say = t => { if(msgEl) msgEl.textContent = t; };
+  say("保存しています…");
+  try{
+    if(SUB){ await SUB.save(SUBKEY, G.logs.filter(l=>ADDED.has(l.id)), [...DELETED], done); return; }
+    const art = await claude.use("artifact");
+    if(!art) throw {code:"unavailable"};
+    const src = await (await fetch(location.pathname.replace(/[^/]*$/,"") + "index.html", {cache:"no-store"})).text();
+    const re = /(<script id="guestData" type="application\/json">)([\s\S]*?)(<\/script>)/;
+    const mm = src.match(re);
+    if(!mm || !/^<!DOCTYPE html>/i.test(src.trim())) throw {code:"source"};
+    const F = JSON.parse(mm[2]); F.logs = F.logs || [];
+    const have = new Set(F.logs.map(l=>l.id));
+    const merged = F.logs.filter(l=>!DELETED.has(l.id)).concat(G.logs.filter(l=>ADDED.has(l.id) && !have.has(l.id)));
+    const json = JSON.stringify(Object.assign({}, F, {logs: merged})).replace(/</g,"\\u003c");
+    try{ sessionStorage.setItem(SQ+"toast", done); }catch(e){}
+    await art.publish(src.replace(re, (m,a,b,c)=>a+json+c));
+  }catch(e){
+    saving = false;
+    const c = e && e.code;
+    say(c==="conflict" ? "別の端末で更新されたため、読み込み直します。もう一度入力してください。"
+      : (c==="not_writer"||c==="not_granted") ? "この端末では保存できません（お店のiPadで記録してください）"
+      : "保存できませんでした（"+(c||"error")+"）");
+  }
+}
+
+/* ---------- 過去のお酒：飲まれたお酒を新しい順に ---------- */
+let gSel = "";
+function renderGuests(){
+  const names = [...new Set(G.logs.map(x=>x.g))];
+  document.getElementById("gchips").innerHTML = names.length ? [["","すべて"],...names.map(n=>[n,hon(n)])].map(([v,l])=>`<button class="chip${gSel===v?" on":""}" data-g="${esc(v)}">${l}</button>`).join("") : "";
+  const q = document.getElementById("gq").value.trim();
+  const l = G.logs.filter(x=>(!gSel||x.g===gSel) && (!q || (x.n+x.g).includes(q))).sort((a,b)=>b.d.localeCompare(a.d));
+  document.getElementById("glist").innerHTML = l.length ? l.map(x=>{
+    const w = ITEMS.find(g=>gKey(g)===x.k);
+    return `<div class="pw" data-cat="${w?w.cat:""}" data-no="${w?w.no:""}">${w?thumb(w.img,"th"):""}<div class="pl"><div class="pr2">${w?w.region:""}</div><div class="pn">${esc(x.n)}</div>
+      <div class="drank"><div class="dk"><span class="who">${hon(x.g)}</span>${starStr(x.s)}<span class="dt">${fmtD(x.d)}</span>${x.c?`<span class="cm">${esc(x.c)}</span>`:""}</div></div></div></div>`;
+  }).join("") : `<p class="empty">${G.logs.length?"該当する記録がありません":"まだ記録はありません。<br>飲んだお酒の感想を、スタッフが記録していきます。"}</p>`;
+}
+document.getElementById("gchips").addEventListener("click", e=>{ const c=e.target.closest(".chip"); if(!c) return; gSel=c.dataset.g; renderGuests(); });
+document.getElementById("gq").addEventListener("input", renderGuests);
+document.getElementById("glist").addEventListener("click", e=>{
+  const p = e.target.closest(".pw"); if(!p||!p.dataset.no) return;
+  openGin(ITEMS.map(w=>w.no), +p.dataset.no);
+});
+document.getElementById("logN").textContent = G.logs.length || "";
+
+/* ---------- 予備知識 ---------- */
+document.getElementById("kTabs").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  document.querySelectorAll("#kTabs .chip").forEach(x=>x.classList.toggle("on", x===c));
+  document.querySelectorAll(".kpanel").forEach(p=>p.classList.toggle("hidden", p.dataset.p!==c.dataset.p));
+});
+
+/* ---------- スタッフモード：ロゴを素早く5回タップ ---------- */
+let CAN_EDIT = false;
+const STAFF_MIN = 15;
+const staffUntil = () => { try{ return +sessionStorage.getItem(SQ+"staff")||0; }catch(e){ return 0; } };
+function refreshStaff(){
+  const on = CAN_EDIT && staffUntil() > Date.now();
+  const changed = on !== EDIT; EDIT = on;
+  document.getElementById("staffPill").classList.toggle("on", on);
+  if(changed && sheet.classList.contains("on")) show();
+}
+function setStaff(on){
+  try{ if(on) sessionStorage.setItem(SQ+"staff", Date.now()+STAFF_MIN*60000); else sessionStorage.removeItem(SQ+"staff"); }catch(e){}
+  refreshStaff(); toast(on ? `スタッフモード ON（${STAFF_MIN}分で自動終了）` : "スタッフモードを終了しました");
+}
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),2200); }
+(function(){ let taps=[]; document.querySelector("h1.brand").addEventListener("click", ()=>{
+  const now=Date.now(); taps=taps.filter(t=>now-t<2500); taps.push(now);
+  if(taps.length>=5){ taps=[]; if(CAN_EDIT) setStaff(!EDIT); }
+}); })();
+document.getElementById("staffPill").addEventListener("click", ()=>setStaff(false));
+document.addEventListener("input", ()=>{ if(EDIT) try{ sessionStorage.setItem(SQ+"staff", Date.now()+STAFF_MIN*60000); }catch(e){} }, true);
+setInterval(refreshStaff, 20000);
+(async()=>{ try{ if(SUB){ CAN_EDIT = await SUB.canEdit(); } else { const u = await claude.use("user"); CAN_EDIT = !!(u && await u.canEdit()); } }catch(e){ CAN_EDIT=false; } refreshStaff(); })();
+document.querySelector(".menus").addEventListener("click", e=>{ const b=e.target.closest("[data-menu]"); if(!b) return;
+  if(SUB) SUB.show(b.dataset.menu); else location.href = "../index.html"; });
+window.__ready = true;
+
+/* ---- ウイスキー／ブランデー／リキュール の表示切り替え ---- */
+{
+  const WH = PART==="wh";
+  document.title = ({wh:"FREQUENTE Whisky List", br:"FREQUENTE Brandy & Grappa List", lq:"FREQUENTE Liqueur List"})[PART];
+  document.querySelector("header .sub").textContent = ({wh:"WHISKY LIST", br:"BRANDY · GRAPPA", lq:"LIQUEUR"})[PART];
+  const mb = document.querySelector('.menus [data-menu="'+PART+'"]');
+  if(mb){ const sp = document.createElement("span"); sp.className = "on"; sp.setAttribute("aria-current","page"); sp.innerHTML = mb.innerHTML; mb.replaceWith(sp); }
+  if(WH){ document.querySelectorAll("#tabs .tab").forEach(t=>{ if(t.dataset.f!=="all" && !PART_CATS.includes(t.dataset.f)) t.remove(); }); }
+  else { const tb = document.getElementById("tabs"); if(tb) tb.remove(); }
+  if(PART==="br"){ const o2 = document.querySelector('#tServe option[value="neat"]'); if(o2) o2.textContent = "ストレート向き"; const o = document.querySelector('#tServe option[value="mix"]'); if(o) o.remove(); }
+  if(PART==="lq"){ const o = document.querySelector('#tServe option[value="mix"]'); if(o) o.textContent = "ソーダ割り・ワイン割り向き"; }
+  const q3 = document.querySelector('.fq[data-q="area"]');
+  if(WH){
+    q3.querySelector("h3").innerHTML = '<span class="qn">Q3</span>産地は？';
+    q3.querySelector(".fopts").innerHTML = [["jp","日本","JAPAN"],["sc","スコットランド","SCOTLAND"],["us","アメリカ","KENTUCKY"],["any","おまかせ","産地は問わない"]]
+      .map(([v,a,b])=>`<button class="fopt" data-v="${v}">${a}<small>${b}</small></button>`).join("");
+  } else {
+    q3.remove();
+    const fi = document.querySelector("#finder .fintro"); if(fi) fi.textContent = "2つの質問に答えるだけで、お好みに合う一杯をご案内します。";
+    const fs = document.getElementById("fSum"); if(fs) fs.textContent = "2つの質問を選んでください";
+    const md = document.querySelector('.mode[data-m="finder"]'); if(md) md.firstChild.textContent = "2問で探す";
+  }
+  const q1 = document.querySelectorAll('.fq[data-q="serve"] .fopt');
+  if(PART==="br") q1.forEach(b=>{ if(b.dataset.v==="neat") b.innerHTML="ストレート<small>常温で、ゆっくり</small>"; if(b.dataset.v==="mix") b.remove(); });
+  if(PART==="lq") q1.forEach(b=>{ if(b.dataset.v==="neat") b.innerHTML="ストレート・ロック<small>甘さをそのまま</small>"; if(b.dataset.v==="mix") b.innerHTML="ソーダ割り・ワイン割り<small>軽く、さっぱり</small>"; });
+  document.querySelectorAll("#scopes .chip").forEach(c=>{ const v=c.dataset.v; if(WH ? v==="eu" : (v==="uk"||v==="jp")) c.remove(); });
+  const keepK = WH ? ["what","style","bot","enjoy","trivia"] : PART==="br" ? ["br","enjoy","trivia"] : ["enjoy","trivia"];
+  document.querySelectorAll("#kTabs .chip").forEach(c=>{ if(!keepK.includes(c.dataset.p)) c.remove(); });
+  document.querySelectorAll(".kpanel").forEach(p=>{ if(!keepK.includes(p.dataset.p)) p.remove(); });
+  const k0 = document.querySelector("#kTabs .chip"); document.querySelectorAll("#kTabs .chip").forEach(c=>c.classList.toggle("on", c===k0));
+  document.querySelectorAll(".kpanel").forEach(p=>p.classList.toggle("hidden", p.dataset.p!==k0.dataset.p));
+}
+renderMain();
+try{ const t = sessionStorage.getItem(SQ+"toast"); if(t){ sessionStorage.removeItem(SQ+"toast"); toast(t); }
+  const m = sessionStorage.getItem(SQ+"mode"); if(m && m!=="today") setMode(m); }catch(e){}
+</script>
+</body>
+</html>

@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FREQUENTE Sake & Shochu List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+     --card:var(--card); --line:rgba(201,164,92,.28);
+    --gold:#c9a45c; --gold2:#e6cf9c; --ink:#f4ece0; --mute:#b8a99a;
+    --red:#7a1f2c; --white:#d8c88f; --spark:#cfd6c4; --rose:#c98a8f; --orange:#d39a55; --sweet:#b98a3e; --fort:#8a5a3a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:radial-gradient(1200px 600px at 50% -200px,var(--bg2) 0%,var(--bg) 70%) fixed;
+  }
+  header{text-align:center;padding:36px 24px 6px}
+  .brand{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.42em;font-size:44px;color:var(--gold2);margin:0;padding-left:.42em}
+  .sub{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold);font-size:17px;margin-top:4px;padding-left:.3em}
+  .menus{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 20px}
+  .menus a,.menus span,.menus button{cursor:pointer;background:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute);text-decoration:none;font-family:"Noto Serif JP",serif;font-size:14px;line-height:1.3}
+  .menus button:hover{border-color:var(--gold);color:var(--ink)}
+  .menus small{font-family:"Cormorant Garamond",serif;letter-spacing:.16em;font-size:10px;opacity:.8}
+  .menus .on{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.14)}
+
+  .modes{display:flex;justify-content:center;gap:0;margin:22px auto 0;max-width:720px;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
+  .mode{flex:1;border:none;background:transparent;color:var(--gold2);font-family:"Noto Serif JP",serif;font-size:16px;padding:13px 10px;cursor:pointer}
+  .mode small{font-family:"Cormorant Garamond",serif;letter-spacing:.12em;margin-left:6px;opacity:.8}
+  .mode.on{background:var(--gold);color:#1a0f12}
+
+  nav{position:sticky;top:0;z-index:5;background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px}
+  .tabs{display:flex;justify-content:center;gap:8px;padding:12px 16px;max-width:900px;margin:0 auto}
+  .tab{flex:1;max-width:180px;border:1px solid var(--line);background:transparent;color:var(--mute);
+    font-family:"Noto Serif JP",serif;font-size:16px;padding:11px 8px;border-radius:999px;cursor:pointer}
+  .tab small{display:block;font-family:"Cormorant Garamond",serif;letter-spacing:.15em;font-size:12px;opacity:.8}
+  .tab.on{background:var(--gold);color:#1a0f12;border-color:var(--gold)}
+
+  /* bottle list filters */
+  .filters{max-width:1180px;margin:0 auto;padding:12px 20px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 320px;position:relative}
+  .search input{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:12px 40px 12px 18px;font-size:16px;font-family:inherit;outline:none}
+  .search input:focus{border-color:var(--gold)}
+  .search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--mute);font-size:20px;width:32px;height:32px;cursor:pointer;display:none}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:"Noto Serif JP",serif}
+  .chip.on{background:var(--gold);color:#1a0f12;border-color:var(--gold)}
+  select{background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 34px 10px 14px;font-size:14px;font-family:inherit;
+    -webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+  .count{max-width:1180px;margin:0 auto;padding:4px 24px 0;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .count b{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:18px}
+
+  main{max-width:1180px;margin:0 auto;padding:6px 24px 50px}
+  section{margin-top:30px}
+  h2{font-family:"Noto Serif JP",serif;font-weight:500;font-size:22px;color:var(--gold2);margin:0 0 4px;display:flex;align-items:baseline;gap:14px}
+  h2 em{font-family:"Cormorant Garamond",serif;font-style:normal;letter-spacing:.2em;color:var(--gold);font-size:16px}
+  .note{color:var(--mute);font-size:13px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+
+  .card{position:relative;background:linear-gradient(180deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:14px;
+    padding:18px 18px 16px 22px;cursor:pointer;transition:transform .15s,border-color .15s;overflow:hidden;display:flex;flex-direction:column}
+  .card:active,.row:active{transform:scale(.985);border-color:var(--gold)}
+  .card::before,.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  [data-cat=red]{--c:var(--red)} [data-cat=white]{--c:var(--white)} [data-cat=spark]{--c:var(--spark)}
+  [data-cat=rose]{--c:var(--rose)} [data-cat=orange]{--c:var(--orange)} [data-cat=sweet]{--c:var(--sweet)} [data-cat=fort]{--c:var(--fort)}
+  .top{display:flex;gap:12px;align-items:flex-start}
+  .no{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);
+    font-family:"Cormorant Garamond",serif;font-size:17px;display:grid;place-items:center;margin-top:2px}
+  .name{font-family:"Noto Serif JP",serif;font-weight:600;font-size:17px;line-height:1.5}
+  .region{color:var(--gold);font-size:12.5px;margin-top:4px;line-height:1.5}
+  .desc{color:var(--ink);opacity:.86;font-size:14px;line-height:1.7;margin:12px 0 14px 42px;flex:1}
+  .tags{margin-left:42px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:11.5px;color:var(--mute);border:1px solid rgba(184,169,154,.35);border-radius:999px;padding:2px 9px}
+  .price{display:flex;gap:10px;margin-left:42px;border-top:1px dashed var(--line);padding-top:12px}
+  .p{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .p span{font-family:"Cormorant Garamond",serif;letter-spacing:.12em;color:var(--mute);font-size:14px}
+  .p b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;color:var(--gold2)}
+  .p.na b{color:var(--mute);font-size:13px;font-family:"Noto Sans JP";font-weight:400}
+
+  /* bottle rows */
+  .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:8px 14px;margin-top:10px}
+  .row{position:relative;display:flex;gap:14px;align-items:center;background:var(--row);border:1px solid rgba(201,164,92,.16);border-radius:10px;
+    padding:12px 16px 12px 18px;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+  .row .l{flex:1;min-width:0}
+  .row .pr{font-size:12px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .nm{font-family:"Noto Serif JP",serif;font-weight:600;font-size:15.5px;line-height:1.45;margin-top:1px}
+  .row .mt{font-size:12px;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .ip{font-size:12px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .ip b{font-weight:500;color:var(--ink);opacity:.85}
+  .row .r{text-align:right;flex:none}
+  .row .vt{font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--ink);opacity:.9}
+  .row .bp{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;color:var(--gold2)}
+  .row .gp{font-family:"Cormorant Garamond",serif;font-size:14px;color:var(--mute);letter-spacing:.06em;white-space:nowrap}
+  .row .gp b{font-weight:600;font-size:16px;color:var(--gold2);letter-spacing:0}
+  .row .sz{font-size:11px;color:var(--mute)}
+  .more{display:block;margin:26px auto 0;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:12px 28px;font-size:15px;cursor:pointer}
+  .empty{text-align:center;color:var(--mute);padding:60px 0}
+
+  /* detail sheet */
+  .veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:10}
+  .veil.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;top:50%;width:min(640px,92vw);max-height:86vh;overflow:auto;transform:translate(-50%,-46%) scale(.97);
+    opacity:0;pointer-events:none;transition:.25s;z-index:11;background:linear-gradient(180deg,var(--sheet),var(--deep));
+    border:1px solid var(--gold);border-radius:18px;padding:34px 34px 28px}
+  .sheet.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .sheet .kind{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold);font-size:15px}
+  .sheet .prod{color:var(--gold2);font-size:15px;margin-top:10px}
+  .sheet h3{font-family:"Noto Serif JP",serif;font-weight:600;font-size:24px;line-height:1.5;margin:6px 0 6px}
+  .sheet .region{font-size:15px}
+  .sheet .desc{margin:20px 0;font-size:17px;line-height:1.9}
+  .sheet dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0;font-size:15px}
+  .sheet dt{color:var(--mute)} .sheet dd{margin:0}
+  .sheet .tags,.sheet .price{margin-left:0}
+  .sheet .p b{font-size:30px}
+  .sheet .p.na b{font-size:15px}
+  .close{position:absolute;right:14px;top:12px;width:44px;height:44px;border:none;background:transparent;color:var(--gold2);font-size:28px;cursor:pointer}
+  .ask{margin-top:22px;text-align:center;color:var(--mute);font-size:13px;line-height:1.8}
+  .nav2{display:flex;justify-content:space-between;margin-top:18px}
+  .nav2 button{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer}
+  .nav2 button:disabled{opacity:.25}
+
+  footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 24px 40px;line-height:1.9}
+  footer .brand2{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;color:var(--gold)}
+  /* bottle photos */
+  .th{flex:none;width:76px;height:112px;background:#f6f2ea;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .th img,.cth img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .3s}
+  .th img[src],.cth img[src],.hero img[src]{opacity:1}
+  .top>div:nth-child(2){flex:1;min-width:0}
+  .cth{flex:none;width:84px;height:124px;background:#f6f2ea;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero{background:#f6f2ea;border-radius:14px;display:flex;align-items:center;justify-content:center;height:300px;margin:16px 0 6px;overflow:hidden}
+  .hero img{max-height:280px;max-width:100%;object-fit:contain;opacity:0;transition:opacity .3s}
+  @media (max-width:700px){.hero{height:240px}.hero img{max-height:224px}}
+  /* ratings & guest log */
+  .rt{display:inline-flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--gold2);margin-top:5px}
+  .rt small{color:var(--mute)}
+  .stars{color:var(--gold);letter-spacing:1px}
+  .stars .off{color:rgba(201,164,92,.25)}
+.stars .qf{background:linear-gradient(90deg,var(--gold) var(--p),rgba(201,164,92,.25) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars .sc{letter-spacing:0;margin-left:6px;font-weight:600;color:var(--gold);font-size:.92em;font-variant-numeric:tabular-nums}
+.stars .hf{background:linear-gradient(90deg,var(--gold) 50%,rgba(201,164,92,.25) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rv{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+  .rv h4{font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+  .rv h4 small{font-family:"Noto Sans JP";font-size:12px;color:var(--mute);font-weight:400}
+  .rvl{display:flex;flex-direction:column;gap:8px}
+  .rvi{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;font-size:14px}
+  .rvi .who{font-weight:500}
+  .rvi .dt{font-size:12px;color:var(--mute)}
+  .rvi .cm{grid-column:1/-1;color:var(--ink);opacity:.8;font-size:13px}
+  .rvi .del{border:none;background:transparent;color:var(--mute);font-size:16px;cursor:pointer;padding:0 4px}
+  .empty2{color:var(--mute);font-size:13px}
+  .rform{margin-top:16px;background:rgba(201,164,92,.07);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .rform .lbl{font-size:12px;color:var(--mute);letter-spacing:.05em}
+  .rform input{background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;width:100%}
+  .rform .line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .rform .line>*{flex:1 1 140px;min-width:0}
+  .sp{display:flex;gap:4px}
+  .sp button{border:none;background:transparent;font-size:30px;line-height:1;color:rgba(201,164,92,.3);cursor:pointer;padding:2px}
+  .sp button.on{color:var(--gold)}
+  .save{border:1px solid var(--gold);background:var(--gold);color:#1a0f12;border-radius:999px;padding:12px;font-size:15px;font-family:"Noto Serif JP",serif;cursor:pointer}
+  .save:disabled{opacity:.4}
+  .msg{font-size:13px;color:var(--gold2);min-height:1em}
+  .gwrap{max-width:900px;margin:0 auto;padding:16px 24px 50px}
+  .gsearch{width:100%;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 18px;font-size:16px;font-family:inherit;margin:8px 0 16px}
+  .glist{display:flex;flex-direction:column;gap:8px}
+  .gcard{background:var(--row);border:1px solid rgba(201,164,92,.16);border-radius:12px}
+  .gcard summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+  .gcard summary::-webkit-details-marker{display:none}
+  .gname{font-family:"Noto Serif JP",serif;font-weight:600;font-size:17px}
+  .gmeta{font-size:12.5px;color:var(--mute);text-align:right}
+  .gbody{padding:0 18px 14px;display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line)}
+  .gent{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-top:10px;font-size:14px}
+  .gent .wn{font-family:"Noto Serif JP",serif}
+  .gent .dt{font-size:12px;color:var(--mute)}
+  .gent .cm{grid-column:1/-1;font-size:13px;opacity:.8}
+  .gchips{margin:6px 0 2px}
+  .pw{position:relative;display:flex;gap:14px;background:linear-gradient(180deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px 20px;cursor:pointer;overflow:hidden}
+  .pw::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .pw .pl{flex:1;min-width:0}
+  .pw .pr2{font-size:12px;color:var(--gold)}
+  .pw .pn{font-family:"Noto Serif JP",serif;font-weight:600;font-size:16px;line-height:1.45}
+  .pw .pm{font-size:12px;color:var(--mute);margin-top:3px}
+  .pw .drank{margin-top:10px;display:flex;flex-direction:column;gap:5px;border-top:1px dashed var(--line);padding-top:9px}
+  .pw .dk{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;font-size:13.5px}
+  .pw .dk .who{font-weight:500}
+  .pw .dk .dt{font-size:12px;color:var(--mute);text-align:right}
+  .pw .dk .cm{grid-column:1/-1;font-size:12.5px;opacity:.75;margin-top:-2px}
+  .pw .dk.hl .who{color:var(--gold2)}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#1a0f12;padding:10px 20px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.on{opacity:1}
+
+  /* ---------- 地図で探す ---------- */
+  .mapwrap{max-width:1280px;margin:0 auto;padding:16px 20px 40px}
+  .scopes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .mlay{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+  .mlay>*{min-width:0} .mt2>div{min-width:0} .mt2>.r{flex:none;min-width:auto} .mpanel{overflow-wrap:anywhere}
+  @media (max-width:900px){.mlay{grid-template-columns:1fr}}
+  .mapbox{position:relative;background:radial-gradient(800px 500px at 50% 40%,#1f2a33 0%,#141c23 100%);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .mapup{position:absolute;top:12px;left:12px;z-index:4;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--gold);background:rgba(20,28,35,.9);color:var(--gold2);font-family:"Noto Serif JP",serif;font-size:15px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .mapup[hidden]{display:none}
+  .mapbox svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:manipulation}
+  .mapbox path{stroke:#3a4650;stroke-width:.8;vector-effect:non-scaling-stroke}
+  .mapbox path.o{fill:#1d262e}
+  .mapbox path.h{fill:#3a2f28}
+  .mapbox path.f{fill:#3d3128;stroke:#7d6a4a;stroke-width:1.2}
+  .mapbox path.p{fill:#25221d;stroke:#3a3a38;stroke-width:.6} .mapbox path.pa,.mapbox path.pk{fill:#4a3b2c;stroke:#c9a45c;stroke-width:1}
+  .mapbox path.m{fill:#3d3128;stroke:#5e4d3a;stroke-width:.6} .mapbox path.mt{fill:#8a6a3a;stroke:#e6cf9c;stroke-width:1.4}
+  .mcredit{font-size:11px;color:var(--mute);opacity:.7;margin:8px 4px 0;text-align:right}
+  .mpanel .mup{display:block;width:100%;margin:0 0 12px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;font-family:"Noto Serif JP",serif;font-size:15px;cursor:pointer}
+  .mapbox path.rv{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+  .mapbox path.rv.m{stroke:#5b93b8;stroke-width:2.2}
+  .mapbox path.rv.s{stroke:#4a7896;stroke-width:1.1;opacity:.8}
+  .mapbox text.rl{font-family:"Noto Serif JP",serif;font-size:18px;font-style:italic;fill:#8fbcd8;paint-order:stroke;stroke:#141c23;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+  .pin{cursor:pointer}
+  .pin circle.b{fill:rgba(201,164,92,.28);stroke:var(--gold);stroke-width:2}
+  .pin circle.d{fill:var(--gold2)}
+  .pin.on circle.b{fill:rgba(230,207,156,.55);stroke:#fff3d6;stroke-width:3}
+  .pin text{font-family:"Noto Serif JP",serif;fill:var(--ink);paint-order:stroke;stroke:#10161b;stroke-width:5px;stroke-linejoin:round}
+  .pin text .n{fill:var(--gold2);font-family:"Cormorant Garamond",serif;font-weight:600}
+  .pin .tn{fill:#1a0f12;stroke:none;font-size:15px;font-weight:700;font-family:"Noto Serif JP",serif}
+  .pin rect.tb{fill:var(--gold)}
+  .pin.go text .n::after{content:" ›"}
+  .mhint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mute);background:rgba(16,22,27,.75);padding:5px 10px;border-radius:999px;pointer-events:none}
+  .mpanel{background:linear-gradient(180deg,var(--card),var(--deep));border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;min-height:200px}
+  .mpanel h3{font-family:"Noto Serif JP",serif;font-weight:600;color:var(--gold2);font-size:22px;margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .mpanel h3 small{font-size:13px;color:var(--mute);font-weight:400}
+  .mpanel .lead{color:var(--mute);font-size:13.5px;margin:6px 0 12px;line-height:1.7}
+  .rlist{display:flex;flex-wrap:wrap;gap:8px}
+  .rlist button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:"Noto Serif JP",serif}
+  .rlist button b{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:16px;margin-left:6px}
+  .rlist button .tt{display:inline-block;background:var(--gold);color:#1a0f12;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .msub{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold);font-size:14px;margin:18px 0 8px}
+  .mrows{display:flex;flex-direction:column;gap:8px}
+  .mt2{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--gold);border-radius:10px;padding:10px 12px 10px 16px;cursor:pointer;position:relative;overflow:hidden}
+  .mt2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .mt2 .nm{font-family:"Noto Serif JP",serif;font-weight:600;font-size:15px;line-height:1.45}
+  .mt2 .mt{font-size:12px;color:var(--mute);margin-top:2px}
+  .mt2 .r{margin-left:auto;text-align:right;white-space:nowrap;font-family:"Cormorant Garamond",serif;color:var(--gold2);font-size:17px}
+  .mt2 .th{flex:0 0 auto}
+  .mmore{display:block;width:100%;margin-top:12px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:12px;font-size:15px;cursor:pointer;font-family:"Noto Serif JP",serif}
+  .mkchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .mkchips .chip{padding:7px 12px;font-size:13px}
+  @media (max-width:700px){.mode{font-size:13px;padding:10px 4px;line-height:1.35}.mode small{display:block;margin:2px 0 0}}
+  .tfilters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 12px;max-width:900px;margin:0 auto}
+  .tfilters select{font-size:13px;padding:8px 30px 8px 12px}
+  .gsel{margin:-6px 0 16px;width:100%}
+  .hidden{display:none!important}
+  @media (max-width:700px){.brand{font-size:32px}.grid,.rows{grid-template-columns:1fr}.tab{font-size:15px;padding:11px 4px}}
+
+  .vg{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);white-space:nowrap}
+  .vg.g5{background:var(--gold);color:#1a0f12;font-weight:500}
+  .card .vg{margin-left:0}
+  .vbox{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(201,164,92,.06)}
+  .vbox.g5{border-color:var(--gold);background:rgba(201,164,92,.14)}
+  .vbox .vh{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold);font-size:14px}
+  .vbox .vs{color:var(--gold2);font-size:18px;letter-spacing:.12em;margin:2px 0}
+  .vbox .vl{font-size:14px;color:var(--ink)}
+  .vbox .vl b{color:var(--gold2);font-weight:500}
+  #vchart .vwrap{max-width:1180px;margin:18px auto 40px;padding:0 14px}
+  #vchart .vintro{text-align:center;color:var(--mute);font-size:13.5px;line-height:1.8;margin:6px 0 14px}
+  #vchart .vtabs{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+  .vscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+  table.vt{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+  table.vt th,table.vt td{padding:0;text-align:center;border-bottom:1px solid rgba(201,164,92,.12)}
+  table.vt thead th{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:15px;padding:8px 2px;position:sticky;top:0;background:var(--deep)}
+  table.vt th.rg{text-align:left;padding:8px 10px;color:var(--ink);font-family:"Noto Serif JP",serif;font-weight:500;font-size:13px;white-space:nowrap;position:sticky;left:0;background:var(--deep);z-index:1}
+  table.vt td span{display:block;margin:3px 2px;border-radius:6px;height:30px;line-height:30px;font-family:"Cormorant Garamond",serif;font-size:16px}
+  .s5{background:#c9a45c;color:#1a0f12;font-weight:600}
+  .s4{background:rgba(201,164,92,.55);color:#1a0f12}
+  .s3{background:rgba(201,164,92,.22);color:var(--ink)}
+  .s2{background:rgba(255,255,255,.06);color:var(--mute)}
+  .s1{background:rgba(255,255,255,.03);color:rgba(184,169,154,.6)}
+  .vlegend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0 6px;font-size:12.5px;color:var(--mute)}
+  .vlegend i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+  .vnote{text-align:center;color:var(--mute);font-size:12px;line-height:1.8;margin-top:10px}
+
+  #vTable{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  @media (max-width:600px){ #vTable{grid-template-columns:1fr} }
+  .vcard{border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;background:var(--card)}
+  .vname{font-family:"Noto Serif JP",serif;color:var(--gold2);font-size:15px;margin:0 0 8px 2px}
+  .vgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+  .vc u{text-decoration:none}
+  .vc i{font-size:10px!important;letter-spacing:0}
+  .vc{border-radius:6px;text-align:center;padding:5px 0 4px;line-height:1.1}
+  .vc b{display:block;font-family:"Cormorant Garamond",serif;font-size:15px;font-weight:600}
+  .vc i{display:block;font-style:normal;font-size:8px;letter-spacing:-.5px;margin-top:2px;white-space:nowrap;overflow:hidden}
+  @media (max-width:600px){ .vgrid{gap:3px} .vc{padding:7px 0 6px} .vc b{font-size:16px} .vc u{display:none} .vc i{display:none} .vcard{padding:10px 8px 8px} #vchart .vwrap{padding:0 8px} }
+  .vc.s5{background:#e2bd6b;color:#1a0f12}
+  .vc.s4{background:#8f7240;color:#fff4dc}
+  .vc.s3{background:#4a3a2a;color:#e8dcc8}
+  .vc.s2{background:var(--s2);color:#a8998c}
+  .vc.s1{background:var(--s1);color:#86786e}
+  .vc.s0{background:transparent;border:1px dashed rgba(201,164,92,.15);color:rgba(184,169,154,.35)}
+  .vlegend i.s5{background:#e2bd6b}.vlegend i.s4{background:#8f7240}.vlegend i.s3{background:#4a3a2a}.vlegend i.s2{background:var(--s2)}.vlegend i.s1{background:var(--s1)}
+
+  .ktabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 18px}
+  .kh{font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);text-align:center;font-size:20px;margin:0 0 10px}
+  .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px}
+  .kcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+  .kcard h4{margin:0 0 8px;font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);font-size:16px}
+  .kcard p{margin:6px 0 0;font-size:14px;line-height:1.85;color:var(--ink)}
+  .kcard b{color:var(--gold2);font-weight:500}
+  .kdl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:4px 0 0;font-size:14px;line-height:1.7}
+  .kdl dt{color:var(--gold);white-space:nowrap;font-family:"Noto Serif JP",serif}
+  .kdl dd{margin:0;color:var(--ink)}
+  @media (max-width:600px){ .kdl{grid-template-columns:1fr;gap:2px} .kdl dd{margin-bottom:8px} }
+  #vchart .vlegend{margin:0 0 6px} #vchart .vnote{margin:0 0 14px}
+.pf{display:inline-block;margin-top:4px;font-size:11px;color:#b5476b;border:1px solid #e6b3c4;border-radius:999px;padding:1px 8px;}
+.card .pfn{margin-left:42px}
+.pfn{margin:0 0 12px;padding:8px 12px;border-left:2px solid #d98aa5;background:rgba(217,138,165,.08);border-radius:4px;font-size:13px;line-height:1.6;color:#ead7de}.pfn b{display:block;font-size:11px;letter-spacing:.05em;color:#e39bb4;font-weight:600}
+#staffPill{display:none;position:fixed;left:12px;bottom:12px;z-index:9999;background:#7a2b3f;color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.4)}#staffPill.on{display:block}
+h1.brand{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* ---------- 3問で探す（早見表） ---------- */
+.modes{max-width:900px}
+@media (max-width:1000px){.mode{font-size:14px;padding:11px 6px;line-height:1.35}.mode small{display:block;margin:2px 0 0}}
+#finder .fwrap{max-width:1180px;margin:0 auto;padding:18px 24px 0}
+#finder .fintro{color:var(--mute);font-size:14px;margin:0 0 6px;text-align:center}
+#finder .fq{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--fq)}
+#finder .fq h3{font-family:"Noto Serif JP",serif;font-weight:500;color:var(--gold2);font-size:17px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+#finder .fq h3 .qn{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:20px;letter-spacing:.08em}
+#finder .fopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#finder .fopt{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px 10px;font-family:"Noto Serif JP",serif;font-size:15px;cursor:pointer;text-align:center;line-height:1.4}
+#finder .fopt small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px}
+#finder .fopt.on{background:var(--gold);border-color:var(--gold);color:#1a0f12}
+#finder .fopt.on small{color:#3a2a20}
+#finder .fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 0;color:var(--mute);font-size:14px}
+#finder .fbar b{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:22px}
+#finder .freset{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;cursor:pointer}
+#finder .fwait{text-align:center;color:var(--mute);padding:36px 0 10px;font-size:14px}
+#finder .fnote{color:var(--mute);font-size:13px;margin:0 0 14px}
+  [data-cat=jp]{--c:#c98a8f} [data-cat=sc]{--c:#7f9cc0} [data-cat=us]{--c:#b5793f} [data-cat=br]{--c:#c9a45c} [data-cat=lq]{--c:#8a3a48}
+  .tabs{flex-wrap:wrap}
+  .best{margin:0 0 12px 42px;font-size:13px;color:var(--gold2)}
+  .sheet .best{margin-left:0}
+  .empty{line-height:1.9}
+  .tomap{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 16px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:12px;font-size:15px;font-family:"Noto Serif JP",serif;cursor:pointer}
+  .tomap:active{background:var(--gold);color:#1a0f12}
+
+  /* ===== 見やすいレイアウト（ワイン・ジン・ウイスキー・ブランデー・リキュール共通） ===== */
+  header{padding:22px 0 0}
+  .brand{font-size:30px;letter-spacing:.38em;padding-left:.38em}
+  .sub{display:none}
+  .menus{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;max-width:820px;margin:14px auto 0;padding:0 8px;border-bottom:1px solid var(--line)}
+  .menus a,.menus span,.menus button{border:0;border-radius:0;background:none;min-height:48px;padding:10px 2px 12px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .menus button:hover{border-color:transparent;color:var(--ink)}
+  .menus small{display:none}
+  .menus .on{background:none;color:var(--gold2);border-bottom-color:var(--gold);font-weight:600}
+  .modes{display:flex;gap:8px;justify-content:flex-start;max-width:none;margin:14px 0 0;padding:0 16px 2px;border:0;border-radius:0;overflow-x:auto;scrollbar-width:none}
+  .modes::-webkit-scrollbar,.tabs::-webkit-scrollbar,.tfilters::-webkit-scrollbar{display:none}
+  .mode{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--ink);white-space:nowrap;background:transparent;min-height:40px}
+  .mode small{font-size:12px;margin-left:4px;letter-spacing:.04em}
+  .mode[data-m="finder"] small,.mode[data-m="map"] small,.mode[data-m="vchart"] small{display:none}
+  .mode.on{background:var(--gold);border-color:var(--gold);color:#1a0f12}
+  nav{margin-top:14px}
+  .tabs{justify-content:flex-start;gap:6px;padding:10px 16px 8px;overflow-x:auto;scrollbar-width:none;max-width:none}
+  .tab{flex:none;max-width:none;min-width:64px;padding:7px 16px;font-size:14px}
+  .tab small{display:none}
+  .tfilters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;max-width:none}
+  .tfilters select{flex:none}
+  .price span{white-space:nowrap}
+  header{display:flex;flex-direction:column;align-items:stretch}
+  header .brand{order:1} header .menus{order:2} header .modes{order:3}
+  .menus{width:100%}
+  .tabs{flex-wrap:nowrap}
+  .mode small{display:inline}
+  @media(max-width:640px){ .menus{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media(max-width:480px){ .menus a,.menus span,.menus button{font-size:13px;letter-spacing:0} .brand{font-size:26px} }
+  @media(min-width:720px){
+    .brand{font-size:34px}
+    .modes,.tabs{justify-content:center}
+    .tfilters{justify-content:center;flex-wrap:wrap}
+  }
+
+  /* ===== 画面幅に収める（横スクロールなし） ===== */
+  .modes{flex-wrap:wrap;justify-content:center;overflow:visible;padding:0 12px}
+  .tabs{flex-wrap:wrap;justify-content:center;overflow:visible}
+  .tfilters{flex-wrap:wrap;justify-content:center;overflow:visible}
+  @media(max-width:719px){
+    .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .mode{padding:8px 4px;font-size:13px;white-space:normal;line-height:1.3;min-height:44px}
+    .mode small{display:block;margin:1px 0 0;font-size:11px}
+    .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:10px 12px 8px}
+    .tab{min-width:0;padding:7px 2px;font-size:13px;white-space:nowrap}
+    .tfilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 12px 10px}
+    .tfilters select{width:100%;min-width:0;font-size:12.5px;padding:8px 24px 8px 10px;text-overflow:ellipsis}
+    .tfilters select:last-child:nth-child(odd){grid-column:1 / -1}
+    #main section > h2 em{display:none}
+  }
+
+  /* 在庫リストなどのボタンの下に区切り線 */
+  header .modes{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:0}
+  @media(min-width:720px){ header .modes{max-width:none;padding-left:16px;padding-right:16px} }
+  nav{margin-top:0}
+
+  /* ページごとの背景色 */
+  :root{--bg:#2a1a06;--bg2:#5c3a0a;--card:#3a250c;--card2:#422b10;--deep:#2e1d08;--row:#33200a;--field:#301e09;--sheet:#4a2f0e;--s1:#3a2812;--s2:#463218;--navbg:rgba(42,26,6,.95);--fq:rgba(58,37,12,.6)}
+  :root[data-drink="sk"]{--bg:#0b1424;--bg2:#1c3258;--card:#13203a;--card2:#172744;--deep:#0e182c;--row:#111d34;--field:#101a30;--sheet:#1a2b4c;--s1:#182640;--s2:#1f3050;--navbg:rgba(11,20,36,.95);--fq:rgba(19,32,58,.6)}
+  [data-cat=spk]{--c:#cfd6c4} [data-cat=jun]{--c:#c9a45c} [data-cat=gin]{--c:#9fb7d9} [data-cat=imo]{--c:#b98a5e} [data-cat=kome]{--c:#e6dcc4} [data-cat=ume]{--c:#d98f6a}
+  :root[data-drink="sh"]{--bg:#16140f;--bg2:#3b3122;--card:#221e17;--card2:#29241b;--deep:#1a1712;--row:#1e1a14;--field:#1c1913;--sheet:#2c261c;--s1:#25201a;--s2:#2f291f;--navbg:rgba(22,20,15,.95);--fq:rgba(34,30,23,.6)}
+  :root[data-drink="wh"]{--bg:#2a1a06;--bg2:#5c3a0a;--card:#3a250c;--card2:#422b10;--deep:#2e1d08;--row:#33200a;--field:#301e09;--sheet:#4a2f0e;--s1:#3a2812;--s2:#463218;--navbg:rgba(42,26,6,.95);--fq:rgba(58,37,12,.6)}
+  :root[data-drink="br"]{--bg:#2a0f06;--bg2:#5e2108;--card:#3c170b;--card2:#451b0e;--deep:#2f1108;--row:#34140a;--field:#311209;--sheet:#4d1e0e;--s1:#3c1a10;--s2:#482216;--navbg:rgba(42,15,6,.95);--fq:rgba(60,23,11,.6)}
+  :root[data-drink="lq"]{--bg:#200b2a;--bg2:#46175a;--card:#2f1240;--card2:#361648;--deep:#250d31;--row:#290f36;--field:#270e33;--sheet:#3d1852;--s1:#321a40;--s2:#3d214c;--navbg:rgba(32,11,42,.95);--fq:rgba(47,18,64,.6)}
+</style>
+<script>document.documentElement.dataset.drink = (p=>["sk","sh"].includes(p)?p:"sk")(new URLSearchParams(location.search).get("p"));</script>
+</head>
+<body>
+<button id="staffPill" type="button">スタッフモード中　✕ 終了</button>
+<header>
+  <div class="menus" role="group" aria-label="メニューの切り替え"><button type="button" data-menu="wine">ワイン<small>WINE</small></button><button type="button" data-menu="gin">ジン<small>GIN</small></button><button type="button" data-menu="wh">ウイスキー<small>WHISKY</small></button><button type="button" data-menu="br">ブランデー<small>BRANDY · GRAPPA</small></button><button type="button" data-menu="lq">リキュール<small>LIQUEUR</small></button><button type="button" data-menu="sk">日本酒<small>SAKE</small></button><button type="button" data-menu="sh">焼酎<small>SHOCHU</small></button></div>
+  <h1 class="brand">FREQUENTE</h1>
+  <div class="sub">SAKE · SHOCHU</div>
+  <div class="modes" id="modes">
+    <button class="mode on" data-m="today">在庫リスト<small id="stockN"></small></button>
+    <button class="mode" data-m="finder">3問で探す<small>QUICK</small></button>
+    <button class="mode" data-m="map">地図で探す<small>MAP</small></button>
+    <button class="mode" data-m="guests">過去のお酒<small id="logN"></small></button>
+    <button class="mode" data-m="vchart">予備知識<small>BASICS</small></button>
+  </div>
+</header>
+
+<!-- TODAY -->
+<div id="today">
+  <nav>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-f="all">すべて<small>ALL</small></button>
+      <button class="tab" data-f="spk">スパークリング<small>SPARKLING</small></button>
+      <button class="tab" data-f="jun">純米・特別純米<small>JUNMAI</small></button>
+      <button class="tab" data-f="gin">吟醸・大吟醸<small>GINJO</small></button>
+      <button class="tab" data-f="imo">芋焼酎<small>IMO</small></button>
+      <button class="tab" data-f="kome">米焼酎<small>KOME</small></button>
+      <button class="tab" data-f="ume">梅酒<small>UMESHU</small></button>
+    </div>
+    <div class="tfilters">
+      <select id="tAroma" aria-label="味わいで絞り込み">
+        <option value="">味わい：すべて</option>
+        <option value="fruity">華やか・フルーティー</option>
+        <option value="umami">旨み・コク・芋の甘み</option>
+        <option value="dry">キレ・辛口</option>
+        <option value="light">軽やか・すっきり</option>
+        <option value="spark">シュワっと発泡</option>
+      </select>
+      <select id="tServe" aria-label="温度で絞り込み">
+        <option value="">温度：すべて</option>
+        <option value="cold">冷やして</option>
+        <option value="rock">ロック・水割り・ソーダ割り</option>
+        <option value="warm">温めて（お燗・お湯割り）</option>
+      </select>
+      <select id="tPrice" aria-label="価格で絞り込み" hidden style="display:none">
+        <option value="">価格：すべて</option>
+        <option value="1000">〜¥1,000</option>
+        <option value="1500">〜¥1,500</option>
+        <option value="9999">¥1,600〜</option>
+      </select>
+    </div>
+  </nav>
+  <main id="main"></main>
+  <p class="empty hidden" id="tEmpty">該当するお酒がありません</p>
+</div>
+
+<!-- 3問で探す -->
+<div id="finder" class="hidden">
+  <div class="fwrap">
+    <p class="fintro">3つの質問に答えるだけで、お好みに合う一杯をご案内します。</p>
+    <div class="fq" data-q="aroma"><h3><span class="qn">Q1</span>どんな味わいが好き？</h3><div class="fopts">
+      <button class="fopt" data-v="fruity">華やか・フルーティー<small>メロン、りんご、洋梨のような香り</small></button>
+      <button class="fopt" data-v="umami">旨み・コク<small>お米のふくらみ、やさしい酸</small></button>
+      <button class="fopt" data-v="dry">キレ・辛口<small>すっと切れる後味</small></button>
+      <button class="fopt" data-v="light">軽やか・すっきり<small>食事に寄り添う</small></button>
+      <button class="fopt" data-v="spark">シュワっと<small>泡のある日本酒</small></button>
+    </div></div>
+    <div class="fq" data-q="serve"><h3><span class="qn">Q2</span>どんな温度で飲みたい？</h3><div class="fopts">
+      <button class="fopt" data-v="cold">冷やして<small>香りすっきり</small></button>
+      <button class="fopt" data-v="rock">ロック・水割り・ソーダ割り<small>焼酎や梅酒に</small></button>
+      <button class="fopt" data-v="warm">温めて<small>お燗・お湯割り</small></button>
+      <button class="fopt" data-v="any">おまかせ<small>温度は問わない</small></button>
+    </div></div>
+    <div class="fq" data-q="area"><h3><span class="qn">Q3</span>お酒の種類は？</h3><div class="fopts">
+      <button class="fopt" data-v="imo">芋焼酎<small>鹿児島・宮崎</small></button>
+      <button class="fopt" data-v="kome">米焼酎<small>熊本・人吉</small></button>
+      <button class="fopt" data-v="ume">梅酒<small>甘く、やさしく</small></button>
+      <button class="fopt" data-v="any">おまかせ<small>種類は問わない</small></button>
+    </div></div>
+    <div class="fbar"><span id="fSum">3つの質問を選んでください</span><button class="freset" id="fReset" type="button">はじめから</button></div>
+  </div>
+  <main id="fOut"><p class="fwait">質問を選ぶと、ここにおすすめが表示されます。</p></main>
+</div>
+
+<!-- MAP -->
+<div id="map" class="hidden">
+  <div class="mapwrap">
+    <div class="scopes" id="scopes">
+      <button class="chip on" data-v="jp">日本全体</button>
+      <button class="chip" data-v="ky">九州</button>
+    </div>
+    <div class="mlay">
+      <div class="mapbox" id="mapbox"><div class="mhint">ピンをタップ</div></div>
+      <div class="mpanel" id="mpanel"></div>
+    </div>
+    <p class="mcredit">地図：国土交通省「国土数値情報（行政区域データ）」を加工して作成</p>
+  </div>
+</div>
+
+<!-- 過去のお酒 -->
+<div id="guests" class="hidden">
+  <div class="gwrap">
+    <div class="chips gchips" id="gchips" role="group" aria-label="お客さまで絞り込み"></div>
+    <input class="gsearch" id="gq" type="search" placeholder="お酒の名前・お客さまで探す" autocomplete="off" aria-label="お酒の名前・お客さまで探す">
+    <div class="glist" id="glist"></div>
+  </div>
+</div>
+
+<!-- 予備知識 -->
+<div id="vchart" class="hidden">
+  <div class="vwrap">
+    <div class="chips ktabs" id="kTabs"><button class="chip on" data-p="what">日本酒とは</button><button class="chip" data-p="kind">種類の違い</button><button class="chip" data-p="rice">酒米と精米</button><button class="chip" data-p="shochu">焼酎とは</button><button class="chip" data-p="area">産地の違い</button><button class="chip" data-p="enjoy">楽しみ方</button><button class="chip" data-p="trivia">豆知識</button></div>
+
+    <section class="kpanel" data-p="what"><h2 class="kh">日本酒とは</h2><div class="kgrid">
+      <div class="kcard"><h4>お米と水と麹から生まれるお酒</h4><p>蒸したお米を麹（こうじ）で糖に変えながら、同時に酵母がその糖をアルコールに変えていく「並行複発酵」という、世界でも珍しい造り方のお酒です。</p></div>
+      <div class="kcard"><h4>ワインとの違い</h4><p>ワインはブドウの糖をそのまま発酵させますが、お米には糖がないため、まず麹の力で糖を作るところから始まります。そのぶん旨み（アミノ酸）が多く、料理に寄り添いやすいのが特徴です。</p></div>
+      <div class="kcard"><h4>酒蔵の個性</h4><p>同じお米でも、水、酵母、蔵の気候、造り手の考え方で味わいが大きく変わります。ワインでいう「ドメーヌ」のように、蔵ごとの個性を楽しむのも醍醐味です。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="kind"><h2 class="kh">種類の違い</h2><div class="kgrid">
+      <div class="kcard"><h4>「純米」と付くもの</h4><p>お米・米麹・水だけで造った日本酒。お米の旨みやコクがしっかり感じられます。</p></div>
+      <div class="kcard"><h4>吟醸・大吟醸</h4><dl class="kdl"><dt>吟醸</dt><dd>お米を60%以下まで磨き、低い温度でじっくり発酵。フルーティーな「吟醸香」が出る</dd><dt>大吟醸</dt><dd>50%以下まで磨いたもの。より華やかで、なめらかな口当たり</dd></dl></div>
+      <div class="kcard"><h4>スパークリング日本酒</h4><p>瓶の中で発酵を続けさせたり、炭酸を閉じ込めたりした泡のある日本酒。乾杯の一杯にも。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="rice"><h2 class="kh">酒米と精米</h2><div class="kgrid">
+      <div class="kcard"><h4>酒米（さかまい）</h4><p>日本酒造りに向いたお米。粒が大きく、中心に「心白（しんぱく）」という白い部分を持ちます。山田錦が有名ですが、三重の「神の穂」、茨城の「結の香」など、土地ごとの酒米もあります。</p></div>
+      <div class="kcard"><h4>精米歩合</h4><p>お米をどれだけ残したかの割合。「55%」なら外側の45%を削った、ということ。外側の雑味のもとを削るほど、香りはきれいで繊細になります。</p></div>
+      <div class="kcard"><h4>磨けば良い、ではない</h4><p>あえて削りすぎずにお米の旨みを残す蔵も多く、どちらが上ということはありません。好みで選ぶのがいちばんです。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="shochu"><h2 class="kh">焼酎とは</h2><div class="kgrid">
+      <div class="kcard"><h4>日本生まれの蒸留酒</h4><p>芋・米・麦などを麹で発酵させ、蒸留したお酒。日本酒が「醸造酒」なら、焼酎は「蒸留酒」。ワインとブランデーの関係と同じです。</p></div>
+      <div class="kcard"><h4>原料で変わる個性</h4><dl class="kdl"><dt>芋焼酎</dt><dd>鹿児島・宮崎が本場。芋の甘く豊かな香り。最近は果実のように華やかな「香り系」も人気</dd><dt>米焼酎</dt><dd>熊本・人吉の「球磨焼酎」が有名。やわらかくすっきり</dd></dl></div>
+      <div class="kcard"><h4>新酒と熟成</h4><p>秋に収穫した芋で造る、蒸留したての「新酒」はこの時期だけのお楽しみ。荒々しくみずみずしい香りは、時間とともにまろやかに落ち着いていきます。</p></div>
+      <div class="kcard"><h4>飲み方いろいろ</h4><dl class="kdl"><dt>ロック</dt><dd>香りと甘みがしっかり</dd><dt>水割り・ソーダ割り</dt><dd>軽やかに、食事と一緒に。香り系はソーダ割りで香りが立つ</dd><dt>お湯割り</dt><dd>芋の甘い香りがふわっと開く。寒い日に</dd></dl></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="area"><h2 class="kh">産地の違い</h2><div class="kgrid">
+      <div class="kcard"><h4>鹿児島</h4><p>芋焼酎の本場。「黄金千貫（こがねせんがん）」という芋が代表的で、ふっくらとした甘い香りが特徴。小さな蔵がそれぞれの個性を競っています。</p></div>
+      <div class="kcard"><h4>宮崎</h4><p>焼酎の出荷量が全国でもトップクラスの焼酎どころ。芋・麦・そばなど原料もさまざまで、香り豊かでありながら、すっきりと飲みやすいものが多いのが特徴です。</p></div>
+      <div class="kcard"><h4>熊本・人吉（球磨焼酎）</h4><p>人吉・球磨地方で、米だけを原料に造る米焼酎は「球磨焼酎」と呼ばれ、産地の名前が守られています。やわらかく、すっきりとした味わい。</p></div>
+      <div class="kcard"><h4>梅酒</h4><p>青梅を焼酎や日本酒などに漬け込んだお酒。日本酒蔵や焼酎蔵が、それぞれのお酒で仕込む梅酒も人気です。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="enjoy"><h2 class="kh">日本酒の楽しみ方</h2><div class="kgrid">
+      <div class="kcard"><h4>温度で変わる味わい</h4><dl class="kdl"><dt>冷酒（5〜15℃）</dt><dd>香りがすっきり、キレが際立つ。吟醸酒やスパークリングに</dd><dt>常温（20℃前後）</dt><dd>お米の甘みと旨みがいちばん素直にわかる</dd><dt>ぬる燗（40℃前後）</dt><dd>旨みとコクがふくらみ、口当たりがやわらかに。純米酒に</dd></dl></div>
+      <div class="kcard"><h4>ワイングラスで飲む</h4><p>香りの華やかな日本酒は、ワイングラスで飲むと香りが立ち、印象がガラッと変わります。お好みでお申し付けください。</p></div>
+      <div class="kcard"><h4>和らぎ水（やわらぎみず）</h4><p>日本酒のチェイサーのこと。お水と交互に飲むと、最後の一杯までおいしく楽しめます。</p></div>
+    </div></section>
+
+    <section class="kpanel hidden" data-p="trivia"><h2 class="kh">豆知識</h2><div class="kgrid">
+      <div class="kcard"><h4>菩提酛（ぼだいもと）</h4><p>室町時代に奈良の正暦寺で生まれたとされる、日本酒の古い造り方。乳酸発酵の力を使うため、さわやかな酸味と厚みのある旨みが生まれます。みむろ杉の木桶菩提酛がこの造りです。</p></div>
+      <div class="kcard"><h4>杉玉（すぎだま）</h4><p>酒蔵の軒先に吊るされる杉の葉の玉。新酒ができた合図で、青々とした緑が茶色に変わっていく様子で、お酒の熟成具合を知らせていたといわれます。</p></div>
+      <div class="kcard"><h4>三輪山と酒の神様</h4><p>みむろ杉の「みむろ」は、奈良・三輪山の別名「三諸（みむろ）」から。三輪山のふもとの大神神社は、古くから酒造りの神様として信仰されています。</p></div>
+    </div></section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  気になるお酒をタップすると詳しくご覧いただけます。<br>
+  飲み方のご相談・おすすめはお気軽にスタッフまで。<br>
+  <span class="brand2">FREQUENTE</span>
+</footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="閉じる">×</button>
+  <div id="sheetBody"></div>
+  <div class="nav2"><button id="prev">‹ 前のお酒</button><button id="next">次のお酒 ›</button></div>
+</div>
+
+<script id="guestData" type="application/json">{"logs": []}</script>
+
+<script>
+/* 1ページ統合：ワインリストの中に埋め込まれているときは、記録の読み書きをワインリスト側に任せる */
+const PART = (p=>["sk","sh"].includes(p)?p:"sk")(new URLSearchParams(location.search).get("p"));
+const SUBKEY = PART;
+const SQ = "sq" + PART + "_";
+const SUB = (()=>{ try{ return (window.parent!==window && window.parent.__sub) ? window.parent.__sub : null; }catch(e){ return null; } })();
+/* ---------- お酒のデータ ----------
+   p  = 30ml（ストレート・ロック）税込の価格（仮）
+   p2 = 2つ目の価格表示 [ラベル, 価格]（ハイボール・ソーダ割り＝+200円、ブランデー・グラッパ＝15ml）
+   taste: fruity 果実 / sherry シェリー樽・濃厚 / sweet 甘やか・まろやか / spicy スパイス・樽・スモーク / light 軽やか・爽やか
+   serve: neat ストレート・ロック向き / mix ハイボール・ソーダ割り向き */
+const ITEMS = [
+{
+"cat": "spk",
+"img": "mimurosp",
+"name": "みむろ杉 木桶菩提酛 スパークリング",
+"en": "MIMUROSUGI Kioke Bodaimoto Sparkling",
+"c": "日本",
+"a": "奈良",
+"region": "日本・奈良（三輪） ／ 今西酒造",
+"ml": 720,
+"bot": "奈良に伝わる「菩提酛」を木桶で仕込み、瓶内で発泡",
+"desc": "日本酒発祥の地ともいわれる三輪の蔵が、古来の菩提酛で造る泡の日本酒。乳酸由来のさわやかな酸と、お米の旨みが細かな泡と一緒に広がる。乾杯の一杯に。",
+"tags": [
+"スパークリング",
+"菩提酛",
+"乾杯に"
+],
+"taste": [
+"spark",
+"umami"
+],
+"serve": [
+"cold"
+],
+"best": "よく冷やして（ワイングラスで）",
+"no": 1,
+"abv": "",
+"town": "桜井"
+},
+{
+"cat": "jun",
+"img": "denshu",
+"name": "田酒 特別純米",
+"en": "DENSHU Tokubetsu Junmai",
+"c": "日本",
+"a": "青森",
+"region": "日本・青森 ／ 西田酒造店",
+"ml": 720,
+"bot": "特別純米酒。お米・米麹・水だけで造る",
+"desc": "「田んぼの酒」の名のとおり、お米本来の旨みを大切にした青森の名酒。ふくよかな米の甘みと旨み、それを引き締める穏やかな酸。冷やでも、ぬる燗でもおいしい定番の一本。",
+"tags": [
+"入手困難の定番",
+"お米の旨み",
+"お燗も◎"
+],
+"taste": [
+"umami",
+"dry"
+],
+"serve": [
+"cold",
+"warm"
+],
+"best": "冷や／ぬる燗",
+"no": 2,
+"abv": "",
+"town": "青森市"
+},
+{
+"cat": "jun",
+"img": "mimuro",
+"name": "みむろ杉 木桶菩提酛",
+"en": "MIMUROSUGI Kioke Bodaimoto",
+"c": "日本",
+"a": "奈良",
+"region": "日本・奈良（三輪） ／ 今西酒造",
+"ml": 720,
+"bot": "室町時代に奈良で生まれた「菩提酛」を、木桶で仕込む",
+"desc": "酒の神様をまつる三輪山のふもとの蔵が、昔ながらの菩提酛と木桶で挑んだ一本。ヨーグルトのようなやさしい酸と、厚みのある旨み。ワイン好きの方にもおすすめ。",
+"tags": [
+"菩提酛",
+"木桶仕込み",
+"ワイン好きの方に"
+],
+"taste": [
+"umami",
+"fruity"
+],
+"serve": [
+"cold",
+"warm"
+],
+"best": "冷や／常温",
+"no": 3,
+"abv": "",
+"town": "桜井"
+},
+{
+"cat": "jun",
+"img": "jozan",
+"name": "常山 おくて",
+"en": "JOZAN Okute",
+"c": "日本",
+"a": "福井",
+"region": "日本・福井 ／ 常山酒造",
+"ml": 720,
+"bot": "福井の老舗蔵。キレのある辛口を身上とする",
+"desc": "江戸時代から続く福井の蔵。北陸の海の幸に合う、すっきりとしたキレの良さが持ち味。お米の旨みを感じつつも、後味はすっと切れる食中酒。",
+"tags": [
+"福井",
+"辛口",
+"食中酒"
+],
+"taste": [
+"dry",
+"umami"
+],
+"serve": [
+"cold",
+"warm"
+],
+"best": "冷や／ぬる燗",
+"no": 4,
+"abv": "",
+"town": "福井市"
+},
+{
+"cat": "gin",
+"img": "ishizuchi",
+"name": "石鎚 純米吟醸 春の酒",
+"en": "ISHIZUCHI Junmai Ginjo — Haru no Sake",
+"c": "日本",
+"a": "愛媛",
+"region": "日本・愛媛（西条） ／ 石鎚酒造",
+"ml": 720,
+"bot": "純米吟醸。季節限定",
+"desc": "西日本最高峰・石鎚山の伏流水で仕込む愛媛の家族蔵。穏やかで品のある香りと、やわらかなお米の旨み。料理を引き立てる「食中酒」を目指す蔵らしい、やさしい一本。",
+"tags": [
+"季節限定",
+"穏やかな香り",
+"食中酒"
+],
+"taste": [
+"light",
+"umami"
+],
+"serve": [
+"cold"
+],
+"best": "冷や（ワイングラスで）",
+"no": 5,
+"abv": "",
+"town": "西条"
+},
+{
+"cat": "gin",
+"img": "kaminoho",
+"name": "作 神の穂 2026",
+"en": "ZAKU Kaminoho 55",
+"c": "日本",
+"a": "三重",
+"region": "日本・三重（鈴鹿） ／ 清水清三郎商店",
+"ml": 750,
+"bot": "三重県生まれの酒米「神の穂」を55%まで磨いて使用",
+"desc": "伊勢志摩サミットの乾杯酒にも選ばれた「作」。三重の酒米「神の穂」で造る年ごとのボトルで、みずみずしい果実の香りと、軽やかで透明感のある味わい。",
+"tags": [
+"サミットの乾杯酒の蔵",
+"みずみずしい",
+"酒米・神の穂"
+],
+"taste": [
+"fruity",
+"light"
+],
+"serve": [
+"cold"
+],
+"best": "冷や（ワイングラスで）",
+"no": 6,
+"abv": "",
+"town": "鈴鹿"
+},
+{
+"cat": "gin",
+"img": "zaku",
+"name": "作 ZAKU（シルバーラベル）",
+"en": "ZAKU",
+"c": "日本",
+"a": "三重",
+"region": "日本・三重（鈴鹿） ／ 清水清三郎商店",
+"ml": 750,
+"bot": "清水清三郎商店の「作」シリーズ",
+"desc": "三重・鈴鹿の蔵が造る人気銘柄「作」。華やかで上品な香りと、なめらかでバランスの良い味わい。日本酒をはじめて飲む方にもおすすめしやすい一本。",
+"tags": [
+"作",
+"華やか",
+"はじめての方に"
+],
+"taste": [
+"fruity",
+"light"
+],
+"serve": [
+"cold"
+],
+"best": "冷や（ワイングラスで）",
+"no": 7,
+"abv": "",
+"town": "鈴鹿"
+},
+{
+"cat": "gin",
+"img": "yui",
+"name": "結ゆい 結の香",
+"en": "YUI — Yui no Kaori",
+"c": "日本",
+"a": "茨城",
+"region": "日本・茨城（結城） ／ 結城酒造",
+"ml": 720,
+"bot": "茨城県が開発した酒米「結の香（ゆいのか）」を使用",
+"desc": "女性杜氏が率いる茨城・結城の小さな蔵。地元の酒米「結の香」で造る、メロンや白桃のようなジューシーな香りと、甘みと酸のきれいなバランス。",
+"tags": [
+"女性杜氏",
+"ジューシー",
+"酒米・結の香"
+],
+"taste": [
+"fruity"
+],
+"serve": [
+"cold"
+],
+"best": "冷や（ワイングラスで）",
+"no": 8,
+"abv": "",
+"town": "結城"
+},
+{
+"cat": "gin",
+"img": "hououbiden",
+"name": "鳳凰美田 純米大吟醸 2025",
+"en": "HOUOU BIDEN Junmai Daiginjo 2025",
+"c": "日本",
+"a": "栃木",
+"region": "日本・栃木（小山） ／ 小林酒造",
+"ml": 720,
+"bot": "純米大吟醸",
+"desc": "華やかな香りの日本酒の代表格として知られる栃木の蔵。マスカットや洋梨を思わせる香りと、なめらかで甘やかな口当たり。特別な日の一杯に。",
+"tags": [
+"純米大吟醸",
+"華やか",
+"特別な日に"
+],
+"taste": [
+"fruity"
+],
+"serve": [
+"cold"
+],
+"best": "冷や（ワイングラスで）",
+"no": 9,
+"abv": "",
+"town": "小山"
+},
+{
+"cat": "gin",
+"img": "kokuryu_r",
+"name": "黒龍（赤ラベル・小瓶）",
+"en": "KOKURYU",
+"c": "日本",
+"a": "福井",
+"region": "日本・福井（永平寺町） ／ 黒龍酒造",
+"ml": 180,
+"bot": "吟醸造り",
+"desc": "日本で早くから吟醸酒造りに取り組んできた福井の名門。きれいで穏やかな香りと、なめらかでキレのある味わい。少しずつ飲み比べたい方に。",
+"tags": [
+"名門",
+"小瓶",
+"飲み比べに"
+],
+"taste": [
+"light",
+"dry"
+],
+"serve": [
+"cold"
+],
+"best": "冷や",
+"no": 10,
+"abv": "",
+"town": "永平寺町"
+},
+{
+"cat": "gin",
+"img": "kokuryu_b",
+"name": "黒龍（青ラベル・小瓶）",
+"en": "KOKURYU",
+"c": "日本",
+"a": "福井",
+"region": "日本・福井（永平寺町） ／ 黒龍酒造",
+"ml": 180,
+"bot": "吟醸造り",
+"desc": "九頭竜川の伏流水で仕込む黒龍の小瓶。上品な香りと透明感のある味わいで、食事の邪魔をしない一本。赤ラベルとの飲み比べもおすすめ。",
+"tags": [
+"名門",
+"小瓶",
+"飲み比べに"
+],
+"taste": [
+"light",
+"fruity"
+],
+"serve": [
+"cold"
+],
+"best": "冷や",
+"no": 11,
+"abv": "",
+"town": "永平寺町"
+},
+{
+"cat": "imo",
+"img": "glow",
+"name": "GLOW EP05 Ride the waves",
+"en": "GLOW Episode 05 — Ride the waves over the mountains",
+"c": "日本",
+"a": "鹿児島",
+"region": "日本・鹿児島（志布志） ／ 若潮酒造",
+"ml": 900,
+"bot": "芋焼酎（さつま芋・米麹）",
+"desc": "酒屋さんが選ぶ焼酎の大賞で3年連続の大賞に輝いた人気シリーズ。芋焼酎とは思えない、果実のような華やかな香り。ソーダ割りにすると香りがいちばん生きる。",
+"tags": [
+"香り系芋焼酎",
+"3年連続大賞",
+"焼酎がはじめての方に"
+],
+"taste": [
+"fruity",
+"light"
+],
+"serve": [
+"rock"
+],
+"best": "ソーダ割り／水割り",
+"no": 12,
+"abv": "",
+"town": "志布志"
+},
+{
+"cat": "imo",
+"img": "yamaneko",
+"name": "山ねこ",
+"en": "YAMANEKO — Osuzuyama Distillery",
+"c": "日本",
+"a": "宮崎",
+"region": "日本・宮崎（木城町） ／ 尾鈴山蒸留所",
+"ml": 720,
+"bot": "芋焼酎",
+"desc": "尾鈴山のふもと、自社畑の芋で造る小さな蒸留所の芋焼酎。柑橘を思わせるさわやかな香りと、すっきり軽やかな味わい。芋焼酎の印象が変わる一本。",
+"tags": [
+"自社畑の芋",
+"さわやか",
+"すっきり"
+],
+"taste": [
+"light",
+"fruity"
+],
+"serve": [
+"rock",
+"warm"
+],
+"best": "ロック／水割り／お湯割り",
+"no": 13,
+"abv": "",
+"town": "木城町"
+},
+{
+"cat": "imo",
+"img": "kiroku",
+"name": "喜六 2026 限定出荷新酒",
+"en": "KIROKU 2026 — Kuroki Honten",
+"c": "日本",
+"a": "宮崎",
+"region": "日本・宮崎（高鍋） ／ 黒木本店",
+"ml": 720,
+"bot": "芋焼酎。有機農法の芋を使った、その年の新酒",
+"desc": "「中々」「百年の孤独」で知られる黒木本店の芋焼酎を、蒸留したての新酒で詰めた季節限定品。芋のみずみずしい甘い香りと、新酒らしい力強さ。",
+"tags": [
+"季節限定の新酒",
+"有機栽培の芋",
+"芋の甘み"
+],
+"taste": [
+"umami",
+"fruity"
+],
+"serve": [
+"rock",
+"warm"
+],
+"best": "ロック／お湯割り",
+"no": 14,
+"abv": "",
+"town": "高鍋"
+},
+{
+"cat": "imo",
+"img": "hanatare",
+"name": "爆弾ハナタレ",
+"en": "BAKUDAN HANATARE — Kuroki Honten",
+"c": "日本",
+"a": "宮崎",
+"region": "日本・宮崎（高鍋） ／ 黒木本店",
+"ml": 720,
+"bot": "芋焼酎。蒸留のはじめに出てくる、度数の高い「ハナタレ（初垂れ）」だけを詰めたもの",
+"desc": "蒸留のいちばん最初に流れ出る、香りの凝縮した部分だけを集めた希少な芋焼酎。度数が高く、芋の香りが一気に広がる。冷凍庫でとろりと冷やしてストレートで。",
+"tags": [
+"希少",
+"ハナタレ",
+"高い度数"
+],
+"taste": [
+"umami",
+"dry"
+],
+"serve": [
+"cold"
+],
+"best": "冷凍庫で冷やしてストレート",
+"no": 15,
+"abv": "",
+"town": "高鍋"
+},
+{
+"cat": "imo",
+"img": "yachiyoden",
+"name": "八千代伝 2026 新酒",
+"en": "YACHIYODEN 2026 Shinshu",
+"c": "日本",
+"a": "鹿児島",
+"region": "日本・鹿児島（垂水） ／ 八千代伝酒造",
+"ml": 720,
+"bot": "芋焼酎。2026年に蒸留した新酒",
+"desc": "桜島を望む垂水の蔵が、その年に蒸留したての芋焼酎を詰めた新酒。とれたての芋の香りと、角の取れていない若々しい勢いは、この時期だけの味わい。",
+"tags": [
+"季節限定の新酒",
+"芋の香り",
+"この時期だけ"
+],
+"taste": [
+"umami"
+],
+"serve": [
+"rock",
+"warm"
+],
+"best": "ロック／お湯割り",
+"no": 16,
+"abv": "",
+"town": "垂水"
+},
+{
+"cat": "imo",
+"img": "yamadaichi",
+"name": "山大一 2026 NEW BORN",
+"en": "YAMADAICHI 2026 NEW BORN — Japanese Craft Shochu",
+"c": "日本",
+"a": "鹿児島",
+"region": "日本・鹿児島（指宿） ／ 大山甚七商店 宮ヶ浜蒸溜所",
+"ml": 720,
+"bot": "芋焼酎（黄金千貫）。2026年の新焼酎",
+"desc": "明治8年（1875年）創業、指宿の海辺の蔵の新焼酎。鹿児島の代表的な芋「黄金千貫」の、ふっくらとした甘い香り。透明なボトルのとおり、澄んだ味わい。",
+"tags": [
+"新焼酎",
+"黄金千貫",
+"1875年創業"
+],
+"taste": [
+"umami",
+"light"
+],
+"serve": [
+"rock",
+"warm"
+],
+"best": "ロック／水割り",
+"no": 17,
+"abv": "",
+"town": "指宿"
+},
+{
+"cat": "imo",
+"img": "atras",
+"name": "アトラス",
+"en": "ATRAS — Komaki Jozo",
+"c": "日本",
+"a": "鹿児島",
+"region": "日本・鹿児島（さつま町） ／ 小牧醸造",
+"ml": 1800,
+"bot": "芋焼酎。甕壺（かめつぼ）仕込み",
+"desc": "ギリシャ神話で天を支える巨人アトラスを描いた、小牧醸造の芋焼酎。昔ながらの甕壺で仕込む、どっしりとした芋の旨みと厚み。",
+"tags": [
+"甕壺仕込み",
+"どっしり",
+"芋の旨み"
+],
+"taste": [
+"umami",
+"dry"
+],
+"serve": [
+"rock",
+"warm"
+],
+"best": "お湯割り／ロック",
+"no": 18,
+"abv": "",
+"town": "さつま町"
+},
+{
+"cat": "imo",
+"img": "komaki108",
+"name": "小牧 KT No.108",
+"en": "KOMAKI KT No.108",
+"c": "日本",
+"a": "鹿児島",
+"region": "日本・鹿児島（さつま町） ／ 小牧醸造",
+"ml": 720,
+"bot": "芋焼酎",
+"desc": "川内川のほとりの蔵、小牧醸造の芋焼酎。芋のやさしい甘みと、すっきりとした後口。毎日の晩酌にも寄り添う、バランスの良い一本。",
+"tags": [
+"芋の甘み",
+"バランス",
+"食中に"
+],
+"taste": [
+"umami",
+"light"
+],
+"serve": [
+"rock",
+"warm"
+],
+"best": "水割り／お湯割り",
+"no": 19,
+"abv": "",
+"town": "さつま町"
+},
+{
+"cat": "kome",
+"img": "torikai",
+"name": "鳥飼 吟香",
+"en": "TORIKAI Ginka — Rice Shochu",
+"c": "日本",
+"a": "熊本",
+"region": "日本・熊本（人吉） ／ 鳥飼酒造",
+"ml": 720,
+"bot": "米焼酎（球磨焼酎）。吟醸酒のように低温で発酵",
+"desc": "「焼酎とは思えない」と言われる、吟醸酒のようなりんごやメロンの華やかな香りの米焼酎。日本酒やワインがお好きな方にこそおすすめ。",
+"tags": [
+"米焼酎",
+"吟醸香",
+"ワイン好きの方に"
+],
+"taste": [
+"fruity",
+"light"
+],
+"serve": [
+"rock",
+"cold"
+],
+"best": "ロック／冷やしてストレート",
+"no": 20,
+"abv": "",
+"town": "人吉"
+},
+{
+"cat": "ume",
+"img": "tenbuki",
+"name": "天吹 龍王梅酒",
+"en": "AMABUKI Ryuo Umeshu",
+"c": "日本",
+"a": "佐賀",
+"region": "日本・佐賀（みやき町） ／ 天吹酒造",
+"ml": 500,
+"bot": "梅酒。日本酒蔵が仕込む",
+"desc": "元禄時代から続く佐賀の日本酒蔵が仕込む梅酒。梅の甘酸っぱい香りと、とろりとした甘み。食後の一杯や、日本酒の合間にも。",
+"tags": [
+"日本酒蔵の梅酒",
+"甘酸っぱい",
+"食後に"
+],
+"taste": [
+"fruity"
+],
+"serve": [
+"rock",
+"cold"
+],
+"best": "ロック／ソーダ割り",
+"no": 21,
+"abv": "",
+"town": "みやき町"
+}
+];
+const CATS = [{cat:"spk", jp:"スパークリング", en:"SPARKLING SAKE"},{cat:"jun", jp:"純米・特別純米", en:"JUNMAI"},{cat:"gin", jp:"吟醸・大吟醸", en:"GINJO & DAIGINJO"},{cat:"imo", jp:"芋焼酎", en:"IMO SHOCHU"},{cat:"kome", jp:"米焼酎", en:"KOME SHOCHU"},{cat:"ume", jp:"梅酒", en:"UMESHU"}];
+const KIND = {spk:"SPARKLING SAKE", jun:"JUNMAI SAKE", gin:"GINJO SAKE", imo:"IMO SHOCHU", kome:"KOME SHOCHU", ume:"UMESHU"};
+const KTYPE = {imo:"imo", kome:"kome", ume:"ume"};
+const PART_CATS = PART==="sh" ? ["imo","kome","ume"] : ["spk","jun","gin"];
+{ const k1 = ITEMS.filter(w=>PART_CATS.includes(w.cat)); ITEMS.length = 0; ITEMS.push(...k1); ITEMS.forEach((w,i)=>w.no=i+1);
+  const k2 = CATS.filter(c=>PART_CATS.includes(c.cat)); CATS.length = 0; CATS.push(...k2); }
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yen = n => "¥" + n.toLocaleString("ja-JP");
+document.getElementById("stockN").textContent = ITEMS.length;
+
+/* ---------- お客さまの記録データ（ページ内に保存） ---------- */
+const G = (()=>{ const g0 = SUB ? SUB.get(SUBKEY) : JSON.parse(document.getElementById("guestData").textContent);
+  const names = new Set(ITEMS.map(w=>w.name)); return Object.assign({}, g0, {logs: (g0.logs||[]).filter(l=>names.has(l.n))}); })();
+G.logs = G.logs || [];
+let EDIT = false;
+const gKey = w => "S:" + w.name;
+function thumb(img, cls){ return `<div class="${cls}"><img alt="" src="img/${img}.jpg"></div>`; }
+
+function priceHTML(w){ return ""; }
+function cardHTML(w){
+  return `<article class="card" data-cat="${w.cat}" data-no="${w.no}">
+    <div class="top"><div class="no">${w.no}</div><div>
+      <div class="name">${w.name}</div><div class="region">${w.region}</div>${badge(gKey(w))}</div>${thumb(w.img,"cth")}</div>
+    <p class="desc">${w.desc}</p>
+    <div class="tags">${w.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <div class="best">おすすめ：${w.best}</div>
+    ${priceHTML(w)}</article>`;
+}
+function renderMain(){
+  document.getElementById("main").innerHTML = CATS.map(s=>`<section data-sec="${s.cat}"><h2>${s.jp}<em>${s.en}</em></h2><div class="grid">${ITEMS.filter(w=>w.cat===s.cat).map(cardHTML).join("")}</div></section>`).join("")
+   + `<p class="note" style="margin-top:26px;text-align:center">${(PART==="sh" ? `ロック・水割り・ソーダ割り・お湯割りなど、お好みの飲み方でお出しします。` : `冷や・常温・お燗など、お好みの温度でお出しします。ワイングラスでもどうぞ。`)}</p>`;
+  applyToday();
+}
+let tTab = "all";
+function applyToday(){
+  const ar = document.getElementById("tAroma").value, sv = document.getElementById("tServe").value, pr = +document.getElementById("tPrice").value || 0;
+  let shown = 0;
+  document.querySelectorAll("#main .card").forEach(c=>{
+    const w = ITEMS.find(x=>x.no===+c.dataset.no);
+    const ok = (tTab==="all"||w.cat===tTab) && (!ar||w.taste.includes(ar)) && (!sv||w.serve.includes(sv));
+    c.classList.toggle("hidden", !ok); if(ok) shown++;
+  });
+  document.querySelectorAll("#main section").forEach(s=>s.classList.toggle("hidden", !s.querySelector(".card:not(.hidden)")));
+  document.getElementById("tEmpty").classList.toggle("hidden", shown>0);
+}
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b = e.target.closest(".tab"); if(!b) return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", t===b));
+  tTab = b.dataset.f; applyToday();
+});
+["tAroma","tServe","tPrice"].forEach(id=>document.getElementById(id).addEventListener("change", applyToday));
+
+/* ---------- モード切り替え ---------- */
+document.getElementById("modes").addEventListener("click", e=>{
+  const b = e.target.closest(".mode"); if(!b) return; setMode(b.dataset.m);
+});
+function setMode(m, opts){
+  opts = opts || {};
+  document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("on", x.dataset.m===m));
+  ["today","finder","map","guests","vchart"].forEach(id=>document.getElementById(id).classList.toggle("hidden", id!==m));
+  if(m==="guests") renderGuests();
+  if(m==="map" && !opts.keepMap) openMap();
+  try{ sessionStorage.setItem(SQ+"mode", m); }catch(e){}
+  window.scrollTo({top:0});
+}
+
+/* ---------- 詳細シート ---------- */
+const veil = document.getElementById("veil"), sheet = document.getElementById("sheet"), body = document.getElementById("sheetBody");
+let ctx = null, cur = -1;
+function renderItem(no){
+  const w = ITEMS.find(x=>x.no===no);
+  const rows = [["産地",w.region],["容量",w.ml+"ml"],["造り",w.bot],[PART==="sh"?"おすすめの飲み方":"おすすめの温度",w.best]];
+  return `<div class="kind">No.${w.no} · ${KIND[w.cat]}</div>${thumb(w.img,"hero")}<div class="prod">${esc(w.en)}</div><h3>${w.name}</h3>
+    <p class="desc">${w.desc}</p>
+    <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+    <div class="tags">${w.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <button class="tomap" type="button" data-map="${w.no}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(w.a)}・${esc(w.town)}を地図で見る ›</button>${priceHTML(w)}
+    <div class="ask">ご注文・飲み方のご相談はスタッフまでお声がけください</div>${reviewsHTML(gKey(w), w.name)}`;
+}
+function show(){
+  body.innerHTML = ctx.render(ctx.list[cur]);
+  document.getElementById("prev").disabled = cur<=0;
+  document.getElementById("next").disabled = cur>=ctx.list.length-1;
+  veil.classList.add("on"); sheet.classList.add("on"); sheet.scrollTop = 0;
+}
+function openGin(list, no){ ctx = {list, render:renderItem}; cur = list.indexOf(no); show(); }
+function close(){ veil.classList.remove("on"); sheet.classList.remove("on"); }
+document.getElementById("main").addEventListener("click", e=>{
+  const c = e.target.closest(".card"); if(!c) return;
+  openGin([...document.querySelectorAll("#main .card:not(.hidden)")].map(x=>+x.dataset.no), +c.dataset.no);
+});
+veil.addEventListener("click", close);
+document.getElementById("close").addEventListener("click", close);
+const go = d => { const n = cur+d; if(ctx && n>=0 && n<ctx.list.length){ cur=n; show(); } };
+document.getElementById("prev").addEventListener("click", ()=>go(-1));
+document.getElementById("next").addEventListener("click", ()=>go(1));
+let sx=null;
+sheet.addEventListener("touchstart", e=>{ sx=e.touches[0].clientX; }, {passive:true});
+sheet.addEventListener("touchend", e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(dx<-60) go(1); if(dx>60) go(-1); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") close(); });
+
+/* ---------- 3問で探す ---------- */
+const FD = {serve:null, aroma:null, area:null};
+document.getElementById("finder").addEventListener("click", e=>{
+  const o = e.target.closest(".fopt");
+  if(o){ const q = o.closest(".fq").dataset.q; FD[q] = o.dataset.v;
+    o.parentNode.querySelectorAll(".fopt").forEach(x=>x.classList.toggle("on", x===o)); fdRun(); return; }
+  if(e.target.closest("#fReset")){ FD.serve=FD.aroma=FD.area=null; document.querySelectorAll("#finder .fopt").forEach(x=>x.classList.remove("on")); fdRun(); }
+});
+function fdRun(){
+  const out = document.getElementById("fOut"), sum = document.getElementById("fSum");
+  const n = Object.values(FD).filter(Boolean).length;
+  if(!n){ sum.textContent = (PART==="sh" ? "3" : "2") + "つの質問を選んでください"; out.innerHTML = `<p class="fwait">質問を選ぶと、ここにおすすめが表示されます。</p>`; return; }
+  const scored = ITEMS.map(w=>{
+    let s = 0;
+    if(FD.serve && FD.serve!=="any") s += w.serve[0]===FD.serve ? 3 : w.serve.includes(FD.serve) ? 2 : 0;
+    if(FD.aroma) s += w.taste[0]===FD.aroma ? 4 : w.taste.includes(FD.aroma) ? 3 : 0;
+    const areaOK = !FD.area || FD.area==="any" || KTYPE[w.cat]===FD.area || w.cat===FD.area;
+    return {w, s, areaOK};
+  }).filter(x=>x.areaOK);
+  const top = scored.filter(x=>x.s>0 || (!FD.aroma && (!FD.serve||FD.serve==="any"))).sort((a,b)=>b.s-a.s || a.w.no-b.w.no);
+  sum.innerHTML = `ぴったりのお酒 <b>${top.length}</b> 本`;
+  out.innerHTML = top.length ? `<p class="fnote">上から順に、お好みに近いものです。</p><div class="grid">${top.map(x=>cardHTML(x.w)).join("")}</div>`
+    : `<p class="fwait">この組み合わせのお酒は今ありません。条件を変えるか、スタッフにご相談ください。</p>`;
+  out._list = top.map(x=>x.w.no);
+}
+document.getElementById("fOut").addEventListener("click", e=>{
+  const c = e.target.closest(".card"); if(c) openGin(e.currentTarget._list, +c.dataset.no);
+});
+
+/* ---------- 地図で探す ---------- */
+const EU_C = new Set(["イギリス","フランス","イタリア"]);
+let GEO = null, mView = PART==="sh" ? "ky" : "jp", mPin = null;
+const pinMatch = (f, w) => f.towns ? f.towns.includes(w.town) : f.eu ? EU_C.has(w.c) : (w.c===f.c && (!f.a || w.a===f.a || (f.as && f.as.includes(w.a))));
+function openMap(cb){
+  if(GEO){ if(cb) cb(); else drawMap(); return; }
+  document.getElementById("mapbox").insertAdjacentHTML("afterbegin", `<p class="empty2" style="padding:60px 0;text-align:center" id="mload">地図を読み込んでいます…</p>`);
+  const sc = document.createElement("script"); sc.src = "map.js";
+  sc.onload = ()=>{ GEO = window.__GEO; const l=document.getElementById("mload"); if(l) l.remove(); if(cb) cb(); else drawMap(); };
+  document.head.appendChild(sc);
+}
+const pinsOf = v => v.pins.map(p=>({...p, n: ITEMS.filter(w=>pinMatch(p.f,w)).length})).filter(p=>p.n);
+
+function lblW(t, fs){ let w = 0; for(const ch of t) w += /[\x00-\x7F]/.test(ch) ? (ch===" "?fs*.3:fs*.6) : fs*1.02; return w; }
+function layoutLabels(items, W, H, fs){
+  const placed = [], res = new Array(items.length);
+  const order = items.map((_, i)=>i).sort((a, b)=>items[b].n - items[a].n);
+  const cost = b => { let s = 0;
+    if(b.x0 < 2 || b.x1 > W-2 || b.y0 < 2 || b.y1 > H-2) s += 1e6;
+    for(const q of placed){ const ox = Math.min(b.x1,q.x1)-Math.max(b.x0,q.x0), oy = Math.min(b.y1,q.y1)-Math.max(b.y0,q.y0); if(ox>0 && oy>0) s += ox*oy*4; }
+    for(const c of items){ const cx = Math.max(b.x0, Math.min(c.x, b.x1)), cy = Math.max(b.y0, Math.min(c.y, b.y1)); const d = Math.hypot(cx-c.x, cy-c.y); if(d < c.r) s += (c.r-d)*fs*2; }
+    return s; };
+  for(const i of order){
+    const it = items[i], w = lblW(it.t, fs) + fs*.2, h = fs*1.2, g = it.r + 5, d = g*.72;
+    const c = [["R", it.x+g, it.y-h/2], ["L", it.x-g-w, it.y-h/2], ["TR", it.x+d, it.y-d-h], ["BR", it.x+d, it.y+d], ["TL", it.x-d-w, it.y-d-h], ["BL", it.x-d-w, it.y+d], ["T", it.x-w/2, it.y-g-h], ["B", it.x-w/2, it.y+g]];
+    if(it.side==="L"){ [c[0], c[1]] = [c[1], c[0]]; [c[2], c[4]] = [c[4], c[2]]; [c[3], c[5]] = [c[5], c[3]]; }
+    let best = null, bs = Infinity;
+    for(const [, x0, y0] of c){ const b = {x0, y0, x1: x0+w, y1: y0+h}; const s = cost(b); if(s < bs){ bs = s; best = b; } if(s === 0) break; }
+    const dx = best.x0 < 2 ? 2-best.x0 : best.x1 > W-2 ? W-2-best.x1 : 0; best.x0 += dx; best.x1 += dx;
+    const dy = best.y0 < 2 ? 2-best.y0 : best.y1 > H-2 ? H-2-best.y1 : 0; best.y0 += dy; best.y1 += dy;
+    placed.push(best); res[i] = {x: best.x0 - it.x, y: best.y0 + h*.8 - it.y};
+  }
+  return res;
+}
+function drawMap(){
+  const v = GEO[mView];
+  document.querySelectorAll("#scopes .chip").forEach(c=>c.classList.toggle("on", c.dataset.v===mView));
+  const pins = pinsOf(v), max = Math.max(...pins.map(p=>p.n), 1);
+  const fs0 = mView==="world" ? 20 : 26, cw = document.getElementById("mapbox").clientWidth || v.w;
+  const fs = Math.min(42, Math.max(fs0, Math.round(14*v.w/cw))), ks = Math.min(1.5, fs/fs0);
+  const RAD = pins.map(p=>(12 + 20*Math.sqrt(p.n/max))*ks);
+  const LB = layoutLabels(pins.map((p,i)=>({x:p.x, y:p.y, r:RAD[i], t:p.label+" "+p.n, side:p.side, n:p.n})), v.w, v.h, fs);
+  const pinSvg = pins.map((p,i)=>{
+    const r = RAD[i];
+    const L = p.side==="L", tx = L ? -(r+8) : (r+8);
+    return `<g class="pin${p.go?" go":""}${mPin===p.id?" on":""}" data-id="${p.id}" transform="translate(${p.x},${p.y})" role="button" aria-label="${esc(p.label)} ${p.n}本">
+      <circle class="b" r="${r.toFixed(1)}"/><circle class="d" r="4"/><circle r="${Math.max(r,26).toFixed(1)}" fill="transparent"/>
+      <text x="${LB[i].x.toFixed(1)}" y="${LB[i].y.toFixed(1)}" text-anchor="start" font-size="${fs}">${esc(p.label)} <tspan class="n" font-size="${fs+4}">${p.n}</tspan></text></g>`;
+  }).join("");
+  const box = document.getElementById("mapbox");
+  box.querySelectorAll("svg").forEach(x=>x.remove());
+  box.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${v.w} ${v.h}" xmlns="http://www.w3.org/2000/svg">${v.paths.map(([c,d])=>`<path class="${c}" d="${d}"/>`).join("")}${pinSvg}</svg>`);
+  renderPanel();
+}
+
+function updMapUp(){
+  const box = document.getElementById("mapbox"); if(!box || !GEO) return;
+  let b = document.getElementById("mapup");
+  if(!b){ b = document.createElement("button"); b.type = "button"; b.id = "mapup"; b.className = "mapup"; box.appendChild(b);
+    b.addEventListener("click", e=>{ e.stopPropagation();
+      if(mPin){ mPin = null; if(typeof mKind!=="undefined") mKind = ""; drawMap(); return; }
+      const p = GEO[mView] && GEO[mView].parent; if(p){ mView = p; mPin = null; if(typeof mKind!=="undefined") mKind = ""; drawMap(); } }); }
+  const v = GEO[mView] || {};
+  const nm = k => (GEO[k] && GEO[k].title) || ({world:"世界",eu:"ヨーロッパ",fr:"フランス",it:"イタリア",uk:"イギリス",jp:"日本",ky:"九州"})[k] || "";
+  if(mPin){ b.textContent = "‹ 戻る"; b.hidden = false; }
+  else if(v.parent){ b.textContent = "‹ " + nm(v.parent) + "の地図に戻る"; b.hidden = false; }
+  else b.hidden = true;
+}
+function renderPanel(){
+  updMapUp();
+  const el = document.getElementById("mpanel"), v = GEO[mView], pins = pinsOf(v);
+  const p = pins.find(x=>x.id===mPin);
+  if(!p){
+    const title = v.title ? v.title + "の蔵" : (PART==="sh" ? "焼酎・梅酒の産地" : "日本酒の産地") + (mView==="ky" ? "（九州）" : "");
+    const up = v.parent ? `<button class="mup" id="mup">‹ ${v.parent==="ky"?"九州":"日本全体"}の地図に戻る</button>` : "";
+    el.innerHTML = `${up}<h3>${title}</h3><p class="lead">${v.title ? "色のついた市町村が蔵のある場所です。市町村のピンで絞り込めます。" : "県のピンをタップすると、県の地図で蔵の場所が見られます。"}</p>
+      <div class="rlist">${pins.sort((a,b)=>b.n-a.n).map(x=>`<button data-id="${x.id}">${esc(x.label)}${x.go?" ›":""}<b>${x.n}</b></button>`).join("")}</div>`;
+    if(v.title){
+      const all = ITEMS.filter(w=>pins.some(q=>pinMatch(q.f,w)));
+      el.querySelector("h3").insertAdjacentHTML("beforeend", `<small>${all.length}本</small>`);
+      el.insertAdjacentHTML("beforeend", `<div class="msub">IN STOCK · ${esc(v.title)}のお酒</div><div class="mrows">${all.map(w=>`<div class="mt2" data-cat="${w.cat}" data-t="${w.no}">${thumb(w.img,"th")}<div><div class="nm">${w.name}</div><div class="mt">${w.region}</div>${badge(gKey(w))}</div></div>`).join("")}</div>`);
+      el._list = all.map(w=>w.no);
+    }
+    return;
+  }
+  const gs = ITEMS.filter(w=>pinMatch(p.f,w));
+  el.innerHTML = `<h3>${esc(p.label)}<small>${gs.length}本</small></h3>
+    <div class="msub">IN STOCK · 在庫リスト</div><div class="mrows">${gs.map(w=>`<div class="mt2" data-cat="${w.cat}" data-t="${w.no}">${thumb(w.img,"th")}<div><div class="nm">${w.name}</div><div class="mt">${w.region}</div>${badge(gKey(w))}</div></div>`).join("")}</div>
+    <button class="mmore" id="mback" style="border-color:var(--line);color:var(--mute)">‹ 産地の一覧に戻る</button>`;
+  el._list = gs.map(w=>w.no);
+}
+document.getElementById("scopes").addEventListener("click", e=>{
+  const b = e.target.closest(".chip"); if(!b) return; mView = b.dataset.v; mPin = null; drawMap();
+});
+function pickPin(id){
+  const p = pinsOf(GEO[mView]).find(x=>x.id===id); if(!p) return;
+  if(p.go){ mView = p.go; mPin = null; drawMap(); return; }
+  mPin = (mPin===id) ? null : id;
+  document.querySelectorAll("#mapbox .pin").forEach(g=>g.classList.toggle("on", g.dataset.id===mPin));
+  renderPanel();
+  if(mPin && window.innerWidth<=900) document.getElementById("mpanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.getElementById("mapbox").addEventListener("click", e=>{ const g = e.target.closest(".pin"); if(g) pickPin(g.dataset.id); });
+document.getElementById("mpanel").addEventListener("click", e=>{
+  const el = document.getElementById("mpanel");
+  const rb = e.target.closest(".rlist button"); if(rb){ pickPin(rb.dataset.id); return; }
+  if(e.target.closest("#mup")){ mView = GEO[mView].parent; mPin = null; drawMap(); return; }
+  if(e.target.closest("#mback")){ mPin = null; document.querySelectorAll("#mapbox .pin").forEach(g=>g.classList.remove("on")); renderPanel(); return; }
+  const t = e.target.closest(".mt2"); if(t) openGin(el._list, +t.dataset.t);
+});
+
+/* お酒の詳細から地図の産地へ */
+function showOnMap(no){
+  const w = ITEMS.find(x=>x.no===no); if(!w) return;
+  close(); setMode("map", {keepMap:true});
+  openMap(()=>{
+    for(const v of [...Object.keys(GEO).filter(k=>/^p\d/.test(k)),"ky","jp"]){
+      const p = GEO[v].pins.find(p=>!p.go && pinMatch(p.f, w));
+      if(p){ mView = v; mPin = p.id; break; }
+    }
+    drawMap();
+    if(window.innerWidth<=900) document.getElementById("mpanel").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+body.addEventListener("click", e=>{ const b = e.target.closest(".tomap"); if(b) showOnMap(+b.dataset.map); });
+
+/* ---------- お客さまの記録（ペンネーム・評価） ---------- */
+let saving = false;
+const ADDED = new Set(), DELETED = new Set();
+function badge(k){
+  const l = G.logs.filter(x=>x.k===k); if(!l.length) return "";
+  const a = avgOf(l);
+  return `<div class="rt"><span class="stars">★</span>${a||"–"}<small>（${l.length}件）</small></div>`;
+}
+function hon(g){ return esc(g)+(/様$/.test(g)?"":"さん"); }
+function avgOf(l){ const r=l.filter(x=>typeof x.s==="number"); return r.length ? (r.reduce((s,x)=>s+x.s,0)/r.length).toFixed(1) : ""; }
+const starStr = n => typeof n!=="number" ? `<span class="stars"><span class="off" style="font-size:.85em">評価なし</span></span>`
+  : `<span class="stars">${"★".repeat(n)}<span class="off">${"★".repeat(5-n)}</span></span>`;
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtD = d => d ? d.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,"$1年$2月$3日") : "";
+function reviewsHTML(k, name){
+  const l = G.logs.filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d));
+  const avg = avgOf(l);
+  let h = `<div class="rv"><h4>お客さまの評価${l.length?`<small>${avg?`平均 ★${avg}・`:""}${l.length}件</small>`:""}</h4>`;
+  h += l.length ? `<div class="rvl">${l.map(x=>`<div class="rvi"><span class="who">${hon(x.g)}</span>${starStr(x.s)}<span class="dt">${fmtD(x.d)}${EDIT?` <button class="del" data-del="${x.id}" aria-label="この記録を削除">×</button>`:""}</span>${x.c?`<span class="cm">${esc(x.c)}</span>`:""}</div>`).join("")}</div>`
+               : `<p class="empty2">まだ評価はありません。</p>`;
+  if(EDIT){
+    const names = [...new Set(G.logs.map(x=>x.g))].sort((a,b)=>a.localeCompare(b,"ja"));
+    h += `<form class="rform" data-k="${esc(k)}" data-n="${esc(name)}">
+      <div class="lbl">記録をつける（スタッフ用）</div>
+      <div class="line"><input name="g" list="gnames" placeholder="ペンネーム" maxlength="20" required aria-label="ペンネーム"><input name="d" type="date" value="${today()}" aria-label="日付"></div>
+      <datalist id="gnames">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+      <div class="sp" role="radiogroup" aria-label="星の数">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-label="星${i}つ">★</button>`).join("")}</div>
+      <input name="c" placeholder="ひとこと（任意）" maxlength="60" aria-label="ひとこと">
+      <button class="save" type="submit" disabled>保存する</button>
+      <div class="msg" aria-live="polite"></div>
+    </form>`;
+  }
+  return h + `</div>`;
+}
+body.addEventListener("click", e=>{
+  const sb = e.target.closest(".sp button");
+  if(sb){ const f = sb.closest("form"); f.dataset.s = sb.dataset.s;
+    f.querySelectorAll(".sp button").forEach(x=>x.classList.toggle("on", +x.dataset.s <= +sb.dataset.s));
+    f.querySelector(".save").disabled = !f.g.value.trim(); return; }
+  const db = e.target.closest("[data-del]"); if(db) removeLog(db.dataset.del, db);
+});
+body.addEventListener("input", e=>{ const f=e.target.closest("form.rform"); if(f) f.querySelector(".save").disabled = !f.g.value.trim(); });
+body.addEventListener("submit", e=>{
+  const f = e.target.closest("form.rform"); if(!f) return; e.preventDefault();
+  const g = f.g.value.trim().replace(/さん$/,""); const s = f.dataset.s ? +f.dataset.s : null;
+  if(!g) return;
+  const nid = Date.now().toString(36)+Math.random().toString(36).slice(2,6); ADDED.add(nid);
+  G.logs.push({id:nid, g, k:f.dataset.k, n:f.dataset.n, s, d:f.d.value||today(), c:f.c.value.trim()});
+  saveAll(f.querySelector(".msg"), "保存しました");
+});
+function removeLog(id, el){
+  if(el.dataset.confirm!=="1"){ el.dataset.confirm="1"; el.textContent="削除する"; return; }
+  DELETED.add(id); ADDED.delete(id); G.logs = G.logs.filter(l=>l.id!==id);
+  saveAll(null, "削除しました");
+}
+async function saveAll(msgEl, done){
+  if(saving) return; saving = true;
+  const say = t => { if(msgEl) msgEl.textContent = t; };
+  say("保存しています…");
+  try{
+    if(SUB){ await SUB.save(SUBKEY, G.logs.filter(l=>ADDED.has(l.id)), [...DELETED], done); return; }
+    const art = await claude.use("artifact");
+    if(!art) throw {code:"unavailable"};
+    const src = await (await fetch(location.pathname.replace(/[^/]*$/,"") + "index.html", {cache:"no-store"})).text();
+    const re = /(<script id="guestData" type="application\/json">)([\s\S]*?)(<\/script>)/;
+    const mm = src.match(re);
+    if(!mm || !/^<!DOCTYPE html>/i.test(src.trim())) throw {code:"source"};
+    const F = JSON.parse(mm[2]); F.logs = F.logs || [];
+    const have = new Set(F.logs.map(l=>l.id));
+    const merged = F.logs.filter(l=>!DELETED.has(l.id)).concat(G.logs.filter(l=>ADDED.has(l.id) && !have.has(l.id)));
+    const json = JSON.stringify(Object.assign({}, F, {logs: merged})).replace(/</g,"\\u003c");
+    try{ sessionStorage.setItem(SQ+"toast", done); }catch(e){}
+    await art.publish(src.replace(re, (m,a,b,c)=>a+json+c));
+  }catch(e){
+    saving = false;
+    const c = e && e.code;
+    say(c==="conflict" ? "別の端末で更新されたため、読み込み直します。もう一度入力してください。"
+      : (c==="not_writer"||c==="not_granted") ? "この端末では保存できません（お店のiPadで記録してください）"
+      : "保存できませんでした（"+(c||"error")+"）");
+  }
+}
+
+/* ---------- 過去のお酒：飲まれたお酒を新しい順に ---------- */
+let gSel = "";
+function renderGuests(){
+  const names = [...new Set(G.logs.map(x=>x.g))];
+  document.getElementById("gchips").innerHTML = names.length ? [["","すべて"],...names.map(n=>[n,hon(n)])].map(([v,l])=>`<button class="chip${gSel===v?" on":""}" data-g="${esc(v)}">${l}</button>`).join("") : "";
+  const q = document.getElementById("gq").value.trim();
+  const l = G.logs.filter(x=>(!gSel||x.g===gSel) && (!q || (x.n+x.g).includes(q))).sort((a,b)=>b.d.localeCompare(a.d));
+  document.getElementById("glist").innerHTML = l.length ? l.map(x=>{
+    const w = ITEMS.find(g=>gKey(g)===x.k);
+    return `<div class="pw" data-cat="${w?w.cat:""}" data-no="${w?w.no:""}">${w?thumb(w.img,"th"):""}<div class="pl"><div class="pr2">${w?w.region:""}</div><div class="pn">${esc(x.n)}</div>
+      <div class="drank"><div class="dk"><span class="who">${hon(x.g)}</span>${starStr(x.s)}<span class="dt">${fmtD(x.d)}</span>${x.c?`<span class="cm">${esc(x.c)}</span>`:""}</div></div></div></div>`;
+  }).join("") : `<p class="empty">${G.logs.length?"該当する記録がありません":"まだ記録はありません。<br>飲んだお酒の感想を、スタッフが記録していきます。"}</p>`;
+}
+document.getElementById("gchips").addEventListener("click", e=>{ const c=e.target.closest(".chip"); if(!c) return; gSel=c.dataset.g; renderGuests(); });
+document.getElementById("gq").addEventListener("input", renderGuests);
+document.getElementById("glist").addEventListener("click", e=>{
+  const p = e.target.closest(".pw"); if(!p||!p.dataset.no) return;
+  openGin(ITEMS.map(w=>w.no), +p.dataset.no);
+});
+document.getElementById("logN").textContent = G.logs.length || "";
+
+/* ---------- 予備知識 ---------- */
+document.getElementById("kTabs").addEventListener("click", e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  document.querySelectorAll("#kTabs .chip").forEach(x=>x.classList.toggle("on", x===c));
+  document.querySelectorAll(".kpanel").forEach(p=>p.classList.toggle("hidden", p.dataset.p!==c.dataset.p));
+});
+
+/* ---------- スタッフモード：ロゴを素早く5回タップ ---------- */
+let CAN_EDIT = false;
+const STAFF_MIN = 15;
+const staffUntil = () => { try{ return +sessionStorage.getItem(SQ+"staff")||0; }catch(e){ return 0; } };
+function refreshStaff(){
+  const on = CAN_EDIT && staffUntil() > Date.now();
+  const changed = on !== EDIT; EDIT = on;
+  document.getElementById("staffPill").classList.toggle("on", on);
+  if(changed && sheet.classList.contains("on")) show();
+}
+function setStaff(on){
+  try{ if(on) sessionStorage.setItem(SQ+"staff", Date.now()+STAFF_MIN*60000); else sessionStorage.removeItem(SQ+"staff"); }catch(e){}
+  refreshStaff(); toast(on ? `スタッフモード ON（${STAFF_MIN}分で自動終了）` : "スタッフモードを終了しました");
+}
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),2200); }
+(function(){ let taps=[]; document.querySelector("h1.brand").addEventListener("click", ()=>{
+  const now=Date.now(); taps=taps.filter(t=>now-t<2500); taps.push(now);
+  if(taps.length>=5){ taps=[]; if(CAN_EDIT) setStaff(!EDIT); }
+}); })();
+document.getElementById("staffPill").addEventListener("click", ()=>setStaff(false));
+document.addEventListener("input", ()=>{ if(EDIT) try{ sessionStorage.setItem(SQ+"staff", Date.now()+STAFF_MIN*60000); }catch(e){} }, true);
+setInterval(refreshStaff, 20000);
+(async()=>{ try{ if(SUB){ CAN_EDIT = await SUB.canEdit(); } else { const u = await claude.use("user"); CAN_EDIT = !!(u && await u.canEdit()); } }catch(e){ CAN_EDIT=false; } refreshStaff(); })();
+document.querySelector(".menus").addEventListener("click", e=>{ const b=e.target.closest("[data-menu]"); if(!b) return;
+  if(SUB) SUB.show(b.dataset.menu); else location.href = "../index.html"; });
+window.__ready = true;
+
+/* ---- 日本酒／焼酎 の表示切り替え ---- */
+{
+  const SH = PART==="sh";
+  document.title = SH ? "FREQUENTE Shochu List" : "FREQUENTE Sake List";
+  document.querySelector("header .sub").textContent = SH ? "SHOCHU · UMESHU" : "SAKE LIST";
+  const mb = document.querySelector('.menus [data-menu="'+PART+'"]');
+  if(mb){ const sp = document.createElement("span"); sp.className = "on"; sp.setAttribute("aria-current","page"); sp.innerHTML = mb.innerHTML; mb.replaceWith(sp); }
+  document.querySelectorAll("#tabs .tab").forEach(t=>{ if(t.dataset.f!=="all" && !PART_CATS.includes(t.dataset.f)) t.remove(); });
+  const keepT = SH ? ["","fruity","umami","dry","light"] : ["","fruity","umami","dry","light","spark"];
+  document.querySelectorAll("#tAroma option").forEach(o=>{ if(!keepT.includes(o.value)) o.remove(); });
+  const um = document.querySelector('#tAroma option[value="umami"]'); if(um) um.textContent = SH ? "芋の甘み・コク" : "旨み・コク";
+  const keepS = SH ? ["","rock","warm","cold"] : ["","cold","warm"];
+  document.querySelectorAll("#tServe option").forEach(o=>{ if(!keepS.includes(o.value)) o.remove(); });
+  if(SH){ const c = document.querySelector('#tServe option[value="cold"]'); if(c) c.textContent = "冷やしてストレート"; const w = document.querySelector('#tServe option[value="warm"]'); if(w) w.textContent = "お湯割り"; document.getElementById("tServe").append(c); document.querySelector('#tServe option[value=""]').textContent = "飲み方：すべて"; }
+  else { const w = document.querySelector('#tServe option[value="warm"]'); if(w) w.textContent = "お燗もおすすめ"; }
+  document.querySelectorAll('#finder .fq[data-q="aroma"] .fopt').forEach(b=>{ if(SH && b.dataset.v==="spark") b.remove(); if(SH && b.dataset.v==="umami") b.innerHTML = "芋の甘み・コク<small>ふくよかで、飲みごたえ</small>"; if(SH && b.dataset.v==="fruity") b.innerHTML = "華やか・フルーティー<small>果実のような香り系</small>"; });
+  const q2 = document.querySelectorAll('#finder .fq[data-q="serve"] .fopt');
+  q2.forEach(b=>{ const v=b.dataset.v;
+    if(SH){ if(v==="cold") b.innerHTML="冷やしてストレート<small>香りを凝縮して</small>"; if(v==="warm") b.innerHTML="お湯割り<small>香りがふわっと開く</small>"; if(v==="rock") b.parentNode.prepend(b); }
+    else { if(v==="rock") b.remove(); if(v==="warm") b.innerHTML="温めて（お燗）<small>旨みがふくらむ</small>"; } });
+  if(!SH){ document.querySelector('.fq[data-q="area"]').remove(); document.querySelector("#finder .fintro").textContent = "2つの質問に答えるだけで、お好みに合う一杯をご案内します。";
+    document.getElementById("fSum").textContent = "2つの質問を選んでください"; document.querySelector('.mode[data-m="finder"]').firstChild.textContent = "2問で探す"; }
+  if(!SH){ const kc = document.querySelector('#scopes .chip[data-v="ky"]'); if(kc) kc.remove(); }
+  const keepK = SH ? ["shochu","area"] : ["what","kind","rice","enjoy","trivia"];
+  document.querySelectorAll("#kTabs .chip").forEach(c=>{ if(!keepK.includes(c.dataset.p)) c.remove(); });
+  document.querySelectorAll(".kpanel").forEach(p=>{ if(!keepK.includes(p.dataset.p)) p.remove(); });
+  const k0 = document.querySelector("#kTabs .chip"); document.querySelectorAll("#kTabs .chip").forEach(c=>c.classList.toggle("on", c===k0));
+  document.querySelectorAll(".kpanel").forEach(p=>p.classList.toggle("hidden", p.dataset.p!==k0.dataset.p));
+}
+renderMain();
+try{ const t = sessionStorage.getItem(SQ+"toast"); if(t){ sessionStorage.removeItem(SQ+"toast"); toast(t); }
+  const m = sessionStorage.getItem(SQ+"mode"); if(m && m!=="today") setMode(m); }catch(e){}
+</script>
+</body>
+</html>
