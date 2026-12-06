@@ -431,7 +431,7 @@ h1.brand{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:t
     <div class="tabs" id="tabs">
       <button class="tab on" data-f="all">すべて<small>ALL</small></button>
       <button class="tab" data-f="jp">ジャパニーズ<small>JAPANESE</small></button>
-      <button class="tab" data-f="sc">スコッチ<small>SCOTCH</small></button>
+      <button class="tab" data-f="sc">スコッチ<small>SCOTCH</small></button>       <button class="tab" data-f="ie">アイリッシュ<small>IRISH</small></button>
       <button class="tab" data-f="us">バーボン<small>BOURBON</small></button>
       <button class="tab" data-f="br">ブランデー<small>BRANDY</small></button>
       <button class="tab" data-f="lq">リキュール<small>LIQUEUR</small></button>
@@ -613,6 +613,11 @@ const ITEMS = [
   bot:"岩井トラディションを、自社の山梨マルスワイナリーの赤ワイン樽で1年以上後熟",
   desc:"ウイスキーとワインの両方を造る本坊酒造ならではの限定品。赤ワイン樽で仕上げることで、赤い果実やチョコレート、バニラの香りが加わる。ワイン好きの方にも。",
   tags:["限定品","赤ワイン樽","ワイン好きの方に"], taste:["fruity","sweet"], serve:["neat","mix"], best:"ストレート／ロック", p:900},
+ {no:17, cat:"jp", img:"", name:"まさひろ ライスウイスキー バーボン樽", en:"MASAHIRO Okinawa Rice Whisky — Bourbon Barrel", c:"日本", a:"沖縄",
+  region:"日本・沖縄 ／ まさひろ酒造", abv:"", ml:700,
+  bot:"お米を原料に、バーボン樽で熟成",
+  desc:"1883年創業、沖縄の老舗まさひろ酒造が造るライスウイスキー。お米由来のやわらかな甘みに、バーボン樽の香りが重なる。ハイボールにすると軽やかで飲みやすい。",
+  tags:["沖縄","お米のウイスキー","バーボン樽"], taste:["sweet","light"], serve:["mix","neat"], best:"ハイボール", p:1000},
  {no:6, cat:"sc", img:"macallan", name:"ザ・マッカラン 12年 ダブルカスク", en:"THE MACALLAN 12 Years Old Double Cask", c:"イギリス", a:"スペイサイド",
   region:"スコットランド・スペイサイド", abv:"40%", ml:700,
   bot:"シングルモルト。シェリーで味付けしたアメリカンオークとヨーロピアンオークの樽で熟成",
@@ -633,6 +638,16 @@ const ITEMS = [
   bot:"ブレンデッド。17年以上熟成させた40種以上のモルト・グレーン原酒",
   desc:"1937年の誕生以来、ブレンデッド・スコッチの最高峰のひとつとされる銘柄。蜂蜜やバニラの甘さに、ほのかなスモークとオークの香りがきれいにまとまっている。",
   tags:["ブレンデッド","17年熟成","バランス"], taste:["sweet","spicy"], serve:["neat","mix"], best:"ストレート／ロック", p:1400},
+ {no:19, cat:"sc", img:"singleton", name:"シングルトン 12年", en:"THE SINGLETON 12 Years — Dufftown", c:"イギリス", a:"スペイサイド",
+  region:"スコットランド・スペイサイド（ダフタウン）", abv:"40%", ml:700,
+  bot:"シングルモルト。ダフタウン蒸溜所でゆっくり時間をかけて蒸溜（スロー・バッチ）",
+  desc:"スペイサイドのダフタウン蒸溜所で造られるシングルモルト。軽やかでなめらか、クセが少なくバランスの良い味わいで、ハイボールや水割りにも合わせやすい一本。",
+  tags:["スペイサイド","なめらか","はじめての方に"], taste:["sweet","light"], serve:["neat","mix"], best:"ハイボール／水割り", p:1000},
+ {no:18, cat:"ie", img:"teeling", name:"ティーリング シングルモルト", en:"TEELING Single Malt Irish Whiskey", c:"アイルランド", a:"ダブリン",
+  region:"アイルランド・ダブリン ／ ティーリング・ウイスキー・カンパニー", abv:"46%", ml:700,
+  bot:"シングルモルト。ノンチルフィルタード",
+  desc:"ダブリンで2012年に再出発したティーリング蒸溜所のシングルモルト。冷却ろ過をせずに瓶詰めし、モルト本来の香りとコクを残している。",
+  tags:["アイリッシュ","ダブリン","ノンチルフィルタード"], taste:["fruity","sweet"], serve:["neat","mix"], best:"ストレート／ロック", p:1000},
  {no:10, cat:"us", img:"woodford", name:"ウッドフォードリザーブ", en:"WOODFORD RESERVE Distiller's Select", c:"アメリカ", a:"ケンタッキー",
   region:"アメリカ・ケンタッキー", abv:"43.2%", ml:750,
   bot:"ケンタッキー・ストレート・バーボン。トウモロコシ主体、内側を焦がした新樽で熟成",
@@ -674,11 +689,11 @@ ITEMS.forEach(w=>{
   else if(w.cat==="lq") w.p2 = ["ソーダ割り", w.p+MIX_PLUS];
   else w.p2 = ["ハイボール", w.p+MIX_PLUS];
 });
-const CATS = [{cat:"jp", jp:"ジャパニーズウイスキー", en:"JAPANESE WHISKY"},{cat:"sc", jp:"スコッチウイスキー", en:"SCOTCH WHISKY"},{cat:"us", jp:"バーボン", en:"BOURBON"},{cat:"br", jp:"ブランデー・グラッパ", en:"BRANDY & GRAPPA"},{cat:"lq", jp:"リキュール", en:"LIQUEUR"}];
-const KIND = {jp:"JAPANESE WHISKY", sc:"SCOTCH WHISKY", us:"KENTUCKY BOURBON", br:"BRANDY & GRAPPA", lq:"LIQUEUR"};
-const KTYPE = {jp:"whisky", sc:"whisky", us:"whisky", br:"brandy", lq:"liqueur"};
+const CATS = [{cat:"jp", jp:"ジャパニーズウイスキー", en:"JAPANESE WHISKY"},{cat:"sc", jp:"スコッチウイスキー", en:"SCOTCH WHISKY"},{cat:"ie", jp:"アイリッシュウイスキー", en:"IRISH WHISKEY"},{cat:"us", jp:"バーボン", en:"BOURBON"},{cat:"br", jp:"ブランデー・グラッパ", en:"BRANDY & GRAPPA"},{cat:"lq", jp:"リキュール", en:"LIQUEUR"}];
+const KIND = {jp:"JAPANESE WHISKY", sc:"SCOTCH WHISKY", ie:"IRISH WHISKEY", us:"KENTUCKY BOURBON", br:"BRANDY & GRAPPA", lq:"LIQUEUR"};
+const KTYPE = {jp:"whisky", sc:"whisky", ie:"whisky", us:"whisky", br:"brandy", lq:"liqueur"};
 /* ウイスキー（wh）・ブランデー（br）・リキュール（lq）で分けて表示 */
-const PART_CATS = PART==="wh" ? ["jp","sc","us"] : [PART];
+const PART_CATS = PART==="wh" ? ["jp","sc","ie","us"] : [PART];
 { const k1 = ITEMS.filter(w=>PART_CATS.includes(w.cat)); ITEMS.length = 0; ITEMS.push(...k1); ITEMS.forEach((w,i)=>w.no=i+1);
   const k2 = CATS.filter(c=>PART_CATS.includes(c.cat)); CATS.length = 0; CATS.push(...k2); }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -691,13 +706,13 @@ const G = (()=>{ const g0 = SUB ? SUB.get(SUBKEY) : JSON.parse(document.getEleme
 G.logs = G.logs || [];
 let EDIT = false;
 const gKey = w => "S:" + w.name;
-function thumb(img, cls){ return `<div class="${cls}"><img alt="" src="img/${img}.jpg"></div>`; }
+function thumb(img, cls){ return img ? `<div class="${cls}"><img alt="" src="img/${img}.jpg"></div>` : ""; }
 
 function priceHTML(w){ return ""; }
 function cardHTML(w){
   return `<article class="card" data-cat="${w.cat}" data-no="${w.no}">
     <div class="top"><div class="no">${w.no}</div><div>
-      <div class="name">${w.name}</div><div class="region">${w.region} ／ ${w.abv}</div>${badge(gKey(w))}</div>${thumb(w.img,"cth")}</div>
+      <div class="name">${w.name}</div><div class="region">${w.region}${w.abv?" ／ "+w.abv:""}</div>${badge(gKey(w))}</div>${thumb(w.img,"cth")}</div>
     <p class="desc">${w.desc}</p>
     <div class="tags">${w.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
     <div class="best">おすすめ：${w.best}</div>
@@ -747,7 +762,7 @@ const veil = document.getElementById("veil"), sheet = document.getElementById("s
 let ctx = null, cur = -1;
 function renderItem(no){
   const w = ITEMS.find(x=>x.no===no);
-  const rows = [["産地",w.region],["度数",w.abv],["容量",w.ml+"ml"],["造り",w.bot],["おすすめ",w.best]];
+  const rows = [["産地",w.region],["度数",w.abv],["容量",w.ml+"ml"],["造り",w.bot],["おすすめ",w.best]].filter(r=>r[1]);
   return `<div class="kind">No.${w.no} · ${KIND[w.cat]}</div>${thumb(w.img,"hero")}<div class="prod">${esc(w.en)}</div><h3>${w.name}</h3>
     <p class="desc">${w.desc}</p>
     <dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
@@ -809,7 +824,7 @@ document.getElementById("fOut").addEventListener("click", e=>{
 /* ---------- 地図で探す ---------- */
 const EU_C = new Set(["イギリス","フランス","イタリア"]);
 let GEO = null, mView = "world", mPin = null;
-const TOWN = {"yamazaki":"島本町","hibiki":"島本町","hakushu":"北杜市","iwai":"宮田村","iwaiwine":"宮田村","macallan":"クレイゲラキ","balvenie":"ダフタウン","dailuaine":"カロン","woodford":"ヴェルサイユ","breuil7":"ブルイユ・アン・オージュ","breuil17":"ブルイユ・アン・オージュ","delamain":"マラヴィル"};
+const TOWN = {"yamazaki":"島本町","hibiki":"島本町","hakushu":"北杜市","iwai":"宮田村","iwaiwine":"宮田村","macallan":"クレイゲラキ","balvenie":"ダフタウン","dailuaine":"カロン","singleton":"ダフタウン","woodford":"ヴェルサイユ","breuil7":"ブルイユ・アン・オージュ","breuil17":"ブルイユ・アン・オージュ","delamain":"マラヴィル"};
 ITEMS.forEach(w=>{ w.town = TOWN[w.img] || ""; });
 const pinMatch = (f, w) => f.towns ? f.towns.includes(w.town) : f.eu ? EU_C.has(w.c) : (w.c===f.c && (!f.a || w.a===f.a));
 function openMap(cb){
@@ -895,7 +910,7 @@ function renderPanel(){
   }
   const gs = ITEMS.filter(w=>pinMatch(p.f,w));
   el.innerHTML = `<h3>${esc(p.label)}<small>${gs.length}本</small></h3>
-    <div class="msub">IN STOCK · 在庫リスト</div><div class="mrows">${gs.map(w=>`<div class="mt2" data-cat="${w.cat}" data-t="${w.no}">${thumb(w.img,"th")}<div><div class="nm">${w.name}</div><div class="mt">${w.region} ／ ${w.abv}</div>${badge(gKey(w))}</div></div>`).join("")}</div>
+    <div class="msub">IN STOCK · 在庫リスト</div><div class="mrows">${gs.map(w=>`<div class="mt2" data-cat="${w.cat}" data-t="${w.no}">${thumb(w.img,"th")}<div><div class="nm">${w.name}</div><div class="mt">${w.region}${w.abv?" ／ "+w.abv:""}</div>${badge(gKey(w))}</div></div>`).join("")}</div>
     <button class="mmore" id="mback" style="border-color:var(--line);color:var(--mute)">‹ 産地の一覧に戻る</button>`;
   el._list = gs.map(w=>w.no);
 }
