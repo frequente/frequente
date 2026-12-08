@@ -1040,16 +1040,22 @@ async function saveAll(msgEl, done){
 let gSel = "";
 function renderGuests(){
   const names = [...new Set(G.logs.map(x=>x.g))];
-  document.getElementById("gchips").innerHTML = names.length ? [["","すべて"],...names.map(n=>[n,hon(n)])].map(([v,l])=>`<button class="chip${gSel===v?" on":""}" data-g="${esc(v)}">${l}</button>`).join("") : "";
+  const HID = new Set(G.logs.filter(x=>x.h).map(x=>x.g));
+  if(gSel && HID.has(gSel)) gShowHid = true;
+  const chipOf = n=>`<button class="chip${gSel===n?" on":""}" data-g="${esc(n)}">${hon(n)}</button>`;
+  const regs = names.filter(n=>!HID.has(n)), hids = names.filter(n=>HID.has(n));
+  document.getElementById("gchips").innerHTML = names.length ? `<button class="chip${gSel?"":" on"}" data-g="">すべて</button>` + regs.map(chipOf).join("")
+    + (hids.length ? `<button class="chip" data-g="__h" style="border-style:dashed">${gShowHid?"ご来店記録をとじる":"ご来店記録"}</button>` + (gShowHid ? hids.map(chipOf).join("") : "") : "") : "";
   const q = document.getElementById("gq").value.trim();
-  const l = G.logs.filter(x=>(!gSel||x.g===gSel) && (!q || (x.n+x.g).includes(q))).sort((a,b)=>b.d.localeCompare(a.d));
+  const l = G.logs.filter(x=>(!gSel||x.g===gSel) && (!x.h || gShowHid || gSel===x.g || (q && x.g.includes(q))) && (!q || (x.n+x.g).includes(q))).sort((a,b)=>b.d.localeCompare(a.d));
   document.getElementById("glist").innerHTML = l.length ? l.map(x=>{
     const w = ITEMS.find(g=>gKey(g)===x.k);
     return `<div class="pw" data-cat="${w?w.cat:""}" data-no="${w?w.no:""}">${w?thumb(w.img,"th"):""}<div class="pl"><div class="pr2">${w?w.region:""}</div><div class="pn">${esc(x.n)}</div>
       <div class="drank"><div class="dk"><span class="who">${hon(x.g)}</span>${starStr(x.s)}<span class="dt">${fmtD(x.d)}</span>${x.c?`<span class="cm">${esc(x.c)}</span>`:""}</div></div></div></div>`;
   }).join("") : `<p class="empty">${G.logs.length?"該当する記録がありません":"まだ記録はありません。<br>飲んだお酒の感想を、スタッフが記録していきます。"}</p>`;
 }
-document.getElementById("gchips").addEventListener("click", e=>{ const c=e.target.closest(".chip"); if(!c) return; gSel=c.dataset.g; renderGuests(); });
+var gShowHid = false;
+document.getElementById("gchips").addEventListener("click", e=>{ const c=e.target.closest(".chip"); if(!c) return; if(c.dataset.g==="__h"){ gShowHid=!gShowHid; if(!gShowHid && gSel && G.logs.some(x=>x.g===gSel&&x.h)) gSel=""; } else gSel=c.dataset.g; renderGuests(); });
 document.getElementById("gq").addEventListener("input", renderGuests);
 document.getElementById("glist").addEventListener("click", e=>{
   const p = e.target.closest(".pw"); if(!p||!p.dataset.no) return;
@@ -1088,7 +1094,7 @@ document.addEventListener("input", ()=>{ if(EDIT) try{ sessionStorage.setItem(SQ
 setInterval(refreshStaff, 20000);
 (async()=>{ try{ if(SUB){ CAN_EDIT = await SUB.canEdit(); } else { const u = await claude.use("user"); CAN_EDIT = !!(u && await u.canEdit()); } }catch(e){ CAN_EDIT=false; } refreshStaff(); })();
 document.querySelector(".menus").addEventListener("click", e=>{ const b=e.target.closest("[data-menu]"); if(!b) return;
-  if(SUB) SUB.show(b.dataset.menu); else location.href = "../index.html"; });
+  if(SUB) SUB.show(b.dataset.menu); else location.href = "https://claude.ai/artifact/F8ZtQLB8EZEKGwSRpChKc3"; });
 window.__ready = true;
 
 /* ---- ウイスキー／ブランデー／リキュール の表示切り替え ---- */
