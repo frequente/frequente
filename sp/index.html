@@ -432,6 +432,7 @@ h1.brand{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:t
       <button class="tab on" data-f="all">すべて<small>ALL</small></button>
       <button class="tab" data-f="jp">ジャパニーズ<small>JAPANESE</small></button>
       <button class="tab" data-f="sc">スコッチ<small>SCOTCH</small></button>       <button class="tab" data-f="ie">アイリッシュ<small>IRISH</small></button>
+      <button class="tab" data-f="it">イタリアン<small>ITALIAN</small></button>
       <button class="tab" data-f="us">バーボン<small>BOURBON</small></button>
       <button class="tab" data-f="br">ブランデー<small>BRANDY</small></button>
       <button class="tab" data-f="lq">リキュール<small>LIQUEUR</small></button>
@@ -648,6 +649,11 @@ const ITEMS = [
   bot:"シングルモルト。ノンチルフィルタード",
   desc:"ダブリンで2012年に再出発したティーリング蒸溜所のシングルモルト。冷却ろ過をせずに瓶詰めし、モルト本来の香りとコクを残している。",
   tags:["アイリッシュ","ダブリン","ノンチルフィルタード"], taste:["fruity","sweet"], serve:["neat","mix"], best:"ストレート／ロック", p:1000},
+ {no:21, cat:"it", img:"", name:"PUNI イタリアン・モルトウイスキー", en:"PUNI Italian Malt Whisky", c:"イタリア", a:"南チロル",
+  region:"イタリア・南チロル（ヴィンシュガウ渓谷）／ プーニ蒸溜所", abv:"43%", ml:700,
+  bot:"大麦麦芽に、ライ麦と小麦の麦芽も合わせて造るモルトウイスキー",
+  desc:"アルプスの谷あいで2012年に蒸溜を始めた、イタリア初のモルトウイスキー蒸溜所プーニのウイスキー。大麦にライ麦と小麦の麦芽を合わせた、果実味とスパイスのあるやわらかな味わい。",
+  tags:["イタリア","アルプス","ワイン好きの方に"], taste:["fruity","spicy"], serve:["neat","mix"], best:"ストレート／ロック", p:1200},
  {no:10, cat:"us", img:"woodford", name:"ウッドフォードリザーブ", en:"WOODFORD RESERVE Distiller's Select", c:"アメリカ", a:"ケンタッキー",
   region:"アメリカ・ケンタッキー", abv:"43.2%", ml:750,
   bot:"ケンタッキー・ストレート・バーボン。トウモロコシ主体、内側を焦がした新樽で熟成",
@@ -694,11 +700,11 @@ ITEMS.forEach(w=>{
   else if(w.cat==="lq") w.p2 = ["ソーダ割り", w.p+MIX_PLUS];
   else w.p2 = ["ハイボール", w.p+MIX_PLUS];
 });
-const CATS = [{cat:"jp", jp:"ジャパニーズウイスキー", en:"JAPANESE WHISKY"},{cat:"sc", jp:"スコッチウイスキー", en:"SCOTCH WHISKY"},{cat:"ie", jp:"アイリッシュウイスキー", en:"IRISH WHISKEY"},{cat:"us", jp:"バーボン", en:"BOURBON"},{cat:"br", jp:"ブランデー・グラッパ", en:"BRANDY & GRAPPA"},{cat:"lq", jp:"リキュール", en:"LIQUEUR"}];
-const KIND = {jp:"JAPANESE WHISKY", sc:"SCOTCH WHISKY", ie:"IRISH WHISKEY", us:"KENTUCKY BOURBON", br:"BRANDY & GRAPPA", lq:"LIQUEUR"};
-const KTYPE = {jp:"whisky", sc:"whisky", ie:"whisky", us:"whisky", br:"brandy", lq:"liqueur"};
+const CATS = [{cat:"jp", jp:"ジャパニーズウイスキー", en:"JAPANESE WHISKY"},{cat:"sc", jp:"スコッチウイスキー", en:"SCOTCH WHISKY"},{cat:"ie", jp:"アイリッシュウイスキー", en:"IRISH WHISKEY"},{cat:"it", jp:"イタリアンウイスキー", en:"ITALIAN WHISKY"},{cat:"us", jp:"バーボン", en:"BOURBON"},{cat:"br", jp:"ブランデー・グラッパ", en:"BRANDY & GRAPPA"},{cat:"lq", jp:"リキュール", en:"LIQUEUR"}];
+const KIND = {jp:"JAPANESE WHISKY", sc:"SCOTCH WHISKY", ie:"IRISH WHISKEY", it:"ITALIAN WHISKY", us:"KENTUCKY BOURBON", br:"BRANDY & GRAPPA", lq:"LIQUEUR"};
+const KTYPE = {jp:"whisky", sc:"whisky", ie:"whisky", it:"whisky", us:"whisky", br:"brandy", lq:"liqueur"};
 /* ウイスキー（wh）・ブランデー（br）・リキュール（lq）で分けて表示 */
-const PART_CATS = PART==="wh" ? ["jp","sc","ie","us"] : [PART];
+const PART_CATS = PART==="wh" ? ["jp","sc","ie","it","us"] : [PART];
 { const k1 = ITEMS.filter(w=>PART_CATS.includes(w.cat)); ITEMS.length = 0; ITEMS.push(...k1); ITEMS.forEach((w,i)=>w.no=i+1);
   const k2 = CATS.filter(c=>PART_CATS.includes(c.cat)); CATS.length = 0; CATS.push(...k2); }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
