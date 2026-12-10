@@ -480,7 +480,7 @@ h1.brand{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:t
       <button class="fopt" data-v="light">軽やか・爽やか<small>若葉、ハーブ</small></button>
     </div></div>
     <div class="fq" data-q="area"><h3><span class="qn">Q3</span>お酒の種類は？</h3><div class="fopts">
-      <button class="fopt" data-v="whisky">ウイスキー<small>日本・スコットランド・アメリカ</small></button>
+      <button class="fopt" data-v="whisky">ウイスキー<small>日本・スコットランド・アイルランド・イタリア・アメリカ</small></button>
       <button class="fopt" data-v="brandy">ブランデー・グラッパ<small>食後にゆっくり</small></button>
       <button class="fopt" data-v="liqueur">リキュール<small>甘く、軽く</small></button>
       <button class="fopt" data-v="any">おまかせ<small>種類は問わない</small></button>
@@ -833,7 +833,7 @@ document.getElementById("fOut").addEventListener("click", e=>{
 });
 
 /* ---------- 地図で探す ---------- */
-const EU_C = new Set(["イギリス","フランス","イタリア"]);
+const EU_C = new Set(["イギリス","フランス","イタリア","アイルランド"]);
 let GEO = null, mView = "world", mPin = null;
 const TOWN = {"yamazaki":"島本町","hibiki":"島本町","hakushu":"北杜市","iwai":"宮田村","iwaiwine":"宮田村","macallan":"クレイゲラキ","balvenie":"ダフタウン","dailuaine":"カロン","singleton":"ダフタウン","woodford":"ヴェルサイユ","breuil7":"ブルイユ・アン・オージュ","breuil17":"ブルイユ・アン・オージュ","delamain":"マラヴィル"};
 ITEMS.forEach(w=>{ w.town = TOWN[w.img] || ""; });
@@ -845,7 +845,7 @@ function openMap(cb){
   sc.onload = ()=>{ GEO = window.__GEO; const l=document.getElementById("mload"); if(l) l.remove(); if(cb) cb(); else drawMap(); };
   document.head.appendChild(sc);
 }
-const pinsOf = v => v.pins.map(p=>(PART==="wh" && p.id==="w-eu") ? {...p, go:"uk", label:"スコットランド"} : p).map(p=>({...p, n: ITEMS.filter(w=>pinMatch(p.f,w)).length})).filter(p=>p.n);
+const pinsOf = v => v.pins.map(p=>({...p, n: ITEMS.filter(w=>pinMatch(p.f,w)).length})).filter(p=>p.n);
 
 function lblW(t, fs){ let w = 0; for(const ch of t) w += /[\x00-\x7F]/.test(ch) ? (ch===" "?fs*.3:fs*.6) : fs*1.02; return w; }
 function layoutLabels(items, W, H, fs){
